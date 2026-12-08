@@ -76,5 +76,15 @@ def indice_por_provincia(codigo):
     """{provincia_normalizada: {municipio_normalizado: nombre_app}}"""
     salida = {}
     for prov, lista in municipios_app().get(codigo, {}).items():
-        salida[normalizar(prov)] = {normalizar(m): m for m in lista}
+        d = {normalizar(m): m for m in lista}
+        # Nombres bilingües de la app («Arrasate/Mondragón»): también se buscan por cada parte
+        partes = {}
+        for m in lista:
+            if "/" in m:
+                for trozo in m.split("/"):
+                    partes.setdefault(normalizar(trozo), []).append(m)
+        for clave, apps in partes.items():
+            if len(apps) == 1 and clave not in d:
+                d[clave] = apps[0]
+        salida[normalizar(prov)] = d
     return salida
