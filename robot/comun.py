@@ -48,10 +48,16 @@ def construir_locales(codigo, filas, anio, datos_actuales):
     return locales, diag
 
 
+_MINUSC = {"de", "del", "la", "las", "el", "los", "y", "e", "a", "en", "o", "i", "d", "l"}
+
+
 def nombre_limpio(texto):
-    t = str(texto or "").strip()
+    t = " ".join(str(texto or "").split())
     if not t or t.lower().startswith(("fiesta local", "festivo local", "festiu local", "local", "prueba")):
         return "Fiesta local"
+    if t.isupper():  # «SAN PEDRO REGALADO» -> «San Pedro Regalado»
+        palabras = t.lower().split(" ")
+        t = " ".join(w if (i and w in _MINUSC) else w[:1].upper() + w[1:] for i, w in enumerate(palabras))
     return t[:1].upper() + t[1:]
 
 
