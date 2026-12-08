@@ -2,7 +2,6 @@
   "modo": "real",
   "_explicacion": "modo 'real': el robot guarda los cambios. Los lectores de 'lectores_en_prueba' solo informan, sin guardar nada, hasta que se comprueben.",
   "lectores_en_prueba": [
-    "asturias",
-    "castilla_leon"
+    "asturias"
   ]
 }
