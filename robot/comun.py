@@ -76,8 +76,13 @@ AGENTE = "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"
 
 def bajar_texto(url):
     pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(pet, timeout=120) as r:
-        crudo = r.read()
+    try:
+        with urllib.request.urlopen(pet, timeout=120) as r:
+            crudo = r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code} en {url}") from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"sin conexión con {url}: {e.reason}") from e
     for cod in ("utf-8-sig", "cp1252", "latin-1"):
         try:
             return crudo.decode(cod)
