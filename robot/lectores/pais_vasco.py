@@ -83,6 +83,11 @@ def leer(anio, datos_actuales=None):
         nombre = nombre_limpio(f.get("descripcionEs"))
         muni = str(f.get("municipalityEs") or "").strip()
         prov = _provincia(f.get("territory"))
+        if normalizar(muni) in ("cae", "eae", "todos denak"):
+            continue  # fiestas de toda la comunidad: no son locales
+        if muni and _provincia(muni) and not buscar(idx.get(normalizar(_provincia(muni)), {}), muni):
+            territoriales.setdefault(_provincia(muni), []).append((fecha, nombre))  # fiesta de todo un territorio
+            continue
         if muni:
             eu = str(f.get("MunicipalityEu") or "").strip()
             # Si la app no lo tiene con el nombre en castellano, se prueba con el de euskera

@@ -43,6 +43,7 @@ def indice(codigo):
 # Nombres oficiales que la app escribe de forma muy distinta
 ALIAS = {
     "castell platja d aro": "Castell d'Aro, Platja d'Aro i s'Agaró",
+    "sopelana": "Sopela",
 }
 
 _ARTICULOS = {"el", "la", "los", "las", "villa", "de", "del"}
