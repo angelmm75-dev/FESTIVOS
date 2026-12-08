@@ -5,6 +5,8 @@ https://opendata.euskadi.eus/contenidos/ds_eventos/calendario_laboral_AAAA/opend
 Incluye las fiestas de cada municipio y las de cada territorio (p. ej. San Ignacio en Bizkaia),
 que cuentan como una de las dos fiestas locales de todos los municipios de ese territorio.
 """
+import csv
+import io
 import json
 import urllib.error
 import urllib.request
@@ -27,26 +29,36 @@ def _provincia(territorio):
     return None
 
 
-def _descargar(anio):
-    pet = urllib.request.Request(URL.format(a=anio), headers={"User-Agent": "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"})
-    try:
-        with urllib.request.urlopen(pet, timeout=90) as r:
-            crudo = r.read()
-    except urllib.error.HTTPError as e:
-        _info[anio] = f"HTTP {e.code}"
-        if e.code == 404:  # el calendario de ese año aún no se ha publicado
-            return []
-        raise
+def _bajar(url):
+    pet = urllib.request.Request(url, headers={"User-Agent": "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"})
+    with urllib.request.urlopen(pet, timeout=90) as r:
+        crudo = r.read()
     for cod in ("utf-8-sig", "latin-1"):
         try:
-            texto = crudo.decode(cod).strip()
-            break
+            return crudo.decode(cod).strip()
         except UnicodeDecodeError:
             continue
-    _info[anio] = f"{len(crudo)} bytes, empieza: {texto[:120]!r}"
-    if not texto.startswith("["):  # por si viene envuelto en jsonCallback(...)
+
+
+def _descargar(anio):
+    """Prueba los formatos que publica el Gobierno Vasco: JSON, JSON-P y CSV."""
+    base = URL.format(a=anio)[:-len(".json")]
+    intentos = []
+    for ext in (".json", ".jsonp", ".csv"):
+        try:
+            texto = _bajar(base + ext)
+        except urllib.error.HTTPError as e:
+            intentos.append(f"{ext}: HTTP {e.code}")
+            continue
+        intentos.append(f"{ext}: OK {len(texto)} car., empieza {texto[:60]!r}")
+        _info[anio] = intentos
+        if ext == ".csv":
+            sep = ";" if texto[:500].count(";") > texto[:500].count(",") else ","
+            return [dict(fila) for fila in csv.DictReader(io.StringIO(texto), delimiter=sep)]
         texto = texto[texto.index("["):texto.rindex("]") + 1]
-    return json.loads(texto)
+        return json.loads(texto)
+    _info[anio] = intentos
+    return []  # ningún formato disponible (p. ej. el año aún no está publicado)
 
 
 def leer(anio, datos_actuales=None):
