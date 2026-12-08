@@ -44,6 +44,7 @@ def indice(codigo):
 ALIAS = {
     "castell platja d aro": "Castell d'Aro, Platja d'Aro i s'Agaró",
     "sopelana": "Sopela",
+    "moraleja de en medio": "Moraleja de Enmedio",
 }
 
 _ARTICULOS = {"el", "la", "los", "las", "villa", "de", "del"}
