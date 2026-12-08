@@ -1,4 +1,4 @@
 {
-  "modo": "prueba",
+  "modo": "real",
   "_explicacion": "En modo 'prueba' el robot solo informa de lo que cambiaria. Cambia a 'real' para que actualice festivos.json el solo."
 }
