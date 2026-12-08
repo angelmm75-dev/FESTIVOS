@@ -65,7 +65,11 @@ def main():
         try:
             modulo = importlib.import_module(f"lectores.{nombre}")
             for anio in anios:
-                parcial = modulo.leer(anio)
+                parcial = modulo.leer(anio, datos)
+                diag = getattr(modulo.leer, "diagnostico", None)
+                if diag:
+                    informe(f"<details><summary>Detalles de {nombre} {anio}</summary>\n\n```\n"
+                            + json.dumps(diag, ensure_ascii=False, indent=1)[:4000] + "\n```\n</details>\n")
                 if parcial:
                     mezclar(datos, parcial, cambios, f"{nombre} {anio}")
         except Exception as e:  # un lector roto no debe tumbar a los demás
@@ -78,7 +82,8 @@ def main():
         informe("No hay cambios: festivos.json sigue igual.")
         return 1 if fallos else 0
 
-    informe("### Cambios encontrados\n" + "\n".join(f"- {c}" for c in cambios) + "\n")
+    lineas = cambios if len(cambios) <= 25 else cambios[:25] + [f"... y {len(cambios) - 25} cambios más"]
+    informe(f"### Cambios encontrados ({len(cambios)})\n" + "\n".join(f"- {c}" for c in lineas) + "\n")
     errores = validar(datos, anterior)
     if errores:
         informe("### ❌ Control de seguridad: NO se guarda nada\n" +

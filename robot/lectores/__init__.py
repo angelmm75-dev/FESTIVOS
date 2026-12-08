@@ -1,6 +1,6 @@
 """Lectores de boletines oficiales.
 
-Cada lector es un modulo de esta carpeta con una funcion leer(anio) que devuelve
+Cada lector es un modulo de esta carpeta con una funcion leer(anio, datos_actuales) que devuelve
 un diccionario parcial con el mismo formato que festivos.json:
 
     {"nat": [["2027-01-01", "Año Nuevo"], ...],                 # festivos nacionales
@@ -12,4 +12,4 @@ Solo hace falta rellenar las partes que el lector conoce. Si no encuentra nada
 """
 
 # Lista de lectores activos. Se iran añadiendo de uno en uno.
-ACTIVOS = []
+ACTIVOS = ["andalucia"]
