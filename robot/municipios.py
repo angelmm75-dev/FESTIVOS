@@ -21,7 +21,7 @@ def normalizar(nombre):
     """Convierte «PALACIOS Y VILLAFRANCA (LOS)» y «Los Palacios y Villafranca» en lo mismo."""
     n = nombre.strip()
     # «PALACIOS (LOS)» o «Canonja, la» -> «Los Palacios», «la Canonja»
-    m = re.match(r"^(.*?)\s*(?:\((el|la|los|las|l'|els|les|o|a|os|as)\)|,\s*(el|la|los|las|l'|els|les|o|a|os|as))$", n, re.I)
+    m = re.match(r"^(.*?)\s*(?:\((el|la|los|las|l'|els|les|es|o|a|os|as)\)|,\s*(el|la|los|las|l'|els|les|es|o|a|os|as))$", n, re.I)
     if m:
         n = f"{m.group(2) or m.group(3)} {m.group(1)}"
     n = unicodedata.normalize("NFKD", n)
@@ -40,6 +40,11 @@ def indice(codigo):
     return salida
 
 
+# Nombres oficiales que la app escribe de forma muy distinta
+ALIAS = {
+    "castell platja d aro": "Castell d'Aro, Platja d'Aro i s'Agaró",
+}
+
 _ARTICULOS = {"el", "la", "los", "las", "villa", "de", "del"}
 
 
@@ -54,6 +59,9 @@ def buscar(idx_prov, nombre):
     n = normalizar(nombre)
     if n in idx_prov:
         return idx_prov[n]
+    alias = ALIAS.get(n)
+    if alias and normalizar(alias) in idx_prov:
+        return idx_prov[normalizar(alias)]
     pn = _palabras(n)
     candidatos = []
     for clave, app in idx_prov.items():
