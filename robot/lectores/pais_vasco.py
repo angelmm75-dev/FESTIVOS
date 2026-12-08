@@ -15,6 +15,7 @@ from comun import construir_locales, nombre_limpio
 from municipios import buscar, indice_por_provincia, municipios_app, normalizar
 
 _info = {}
+_ultimas = []
 URL = "https://opendata.euskadi.eus/contenidos/ds_eventos/calendario_laboral_{a}/opendata/calendario_laboral_{a}.json"
 
 
@@ -61,11 +62,24 @@ def _descargar(anio):
     return []  # ningún formato disponible (p. ej. el año aún no está publicado)
 
 
+def _fecha(valor):
+    """Acepta «2026/08/28», «2026-08-28» y «28/08/2026»."""
+    t = str(valor or "").strip()[:10].replace("-", "/")
+    p = t.split("/")
+    if len(p) == 3 and len(p[0]) == 4:
+        return f"{p[0]}-{p[1].zfill(2)}-{p[2].zfill(2)}"
+    if len(p) == 3 and len(p[2]) == 4:
+        return f"{p[2]}-{p[1].zfill(2)}-{p[0].zfill(2)}"
+    return None
+
+
 def leer(anio, datos_actuales=None):
     filas, territoriales = [], {}
     idx = indice_por_provincia("pva")
-    for f in _descargar(anio):
-        fecha = str(f.get("date", "")).replace("/", "-")[:10]
+    datos_brutos = _descargar(anio)
+    _ultimas[:] = datos_brutos[:3]
+    for f in datos_brutos:
+        fecha = _fecha(f.get("date"))
         nombre = nombre_limpio(f.get("descripcionEs"))
         muni = str(f.get("municipalityEs") or "").strip()
         prov = _provincia(f.get("territory"))
@@ -86,6 +100,7 @@ def leer(anio, datos_actuales=None):
     diag["filas"] = len(filas)
     diag["territoriales"] = territoriales
     diag["descarga"] = _info.get(anio)
+    diag["ejemplo_fila"] = _ultimas[:3]
     diag["ejemplo"] = {k: locales.get(f"pva|{k}") for k in ("Bilbao", "Donostia/San Sebastián", "Vitoria-Gasteiz")}
     leer.diagnostico = diag
     return {"local": locales} if locales else None
