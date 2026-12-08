@@ -45,7 +45,9 @@ def mezclar(datos, parcial, cambios, origen):
 
 def main():
     with open(os.path.join(AQUI, "config.json"), encoding="utf-8") as f:
-        modo = json.load(f).get("modo", "prueba")
+        config = json.load(f)
+    modo = config.get("modo", "prueba")
+    en_prueba = set(config.get("lectores_en_prueba", []))
     with open(ARCHIVO, encoding="utf-8") as f:
         anterior = json.load(f)
 
@@ -70,7 +72,14 @@ def main():
                 if diag:
                     informe(f"<details><summary>Detalles de {nombre} {anio}</summary>\n\n```\n"
                             + json.dumps(diag, ensure_ascii=False, indent=1)[:4000] + "\n```\n</details>\n")
-                if parcial:
+                if parcial and nombre in en_prueba:
+                    # Lector nuevo: se comprueba en una copia y solo se informa
+                    copia, cambios_prueba = copy.deepcopy(datos), []
+                    mezclar(copia, parcial, cambios_prueba, f"{nombre} {anio}")
+                    errores_prueba = validar(copia, anterior)
+                    informe(f"🧪 **{nombre} {anio} (en prueba, no se guarda):** {len(cambios_prueba)} cambios; "
+                            + ("control de seguridad OK" if not errores_prueba else "control de seguridad FALLA: " + "; ".join(errores_prueba[:10])) + "\n")
+                elif parcial:
                     mezclar(datos, parcial, cambios, f"{nombre} {anio}")
         except Exception as e:  # un lector roto no debe tumbar a los demás
             fallos.append(f"{nombre}: {e}")

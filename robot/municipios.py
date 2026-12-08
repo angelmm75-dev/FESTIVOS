@@ -20,9 +20,10 @@ def municipios_app():
 def normalizar(nombre):
     """Convierte «PALACIOS Y VILLAFRANCA (LOS)» y «Los Palacios y Villafranca» en lo mismo."""
     n = nombre.strip()
-    m = re.match(r"^(.*?)\s*\((el|la|los|las|l')\)$", n, re.I)
+    # «PALACIOS (LOS)» o «Canonja, la» -> «Los Palacios», «la Canonja»
+    m = re.match(r"^(.*?)\s*(?:\((el|la|los|las|l'|els|les|o|a|os|as)\)|,\s*(el|la|los|las|l'|els|les|o|a|os|as))$", n, re.I)
     if m:
-        n = f"{m.group(2)} {m.group(1)}"
+        n = f"{m.group(2) or m.group(3)} {m.group(1)}"
     n = unicodedata.normalize("NFKD", n)
     n = "".join(c for c in n if not unicodedata.combining(c))
     n = re.sub(r"[^a-z0-9]+", " ", n.lower()).strip()
