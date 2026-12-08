@@ -53,3 +53,99 @@ def nombre_limpio(texto):
     if not t or t.lower().startswith(("fiesta local", "festivo local", "festiu local", "local", "prueba")):
         return "Fiesta local"
     return t[:1].upper() + t[1:]
+
+
+# ---------------------------------------------------------------------------
+# Lectores «genéricos» para datos abiertos con columnas de nombre variable
+# ---------------------------------------------------------------------------
+import csv
+import io
+import json
+import re
+import urllib.error
+import urllib.request
+
+AGENTE = "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"
+
+
+def bajar_texto(url):
+    pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
+    with urllib.request.urlopen(pet, timeout=120) as r:
+        crudo = r.read()
+    for cod in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            return crudo.decode(cod)
+        except UnicodeDecodeError:
+            continue
+
+
+def filas_de(texto):
+    """Convierte JSON (lista o lista dentro de un objeto) o CSV en una lista de diccionarios."""
+    t = texto.strip()
+    if t[:1] in "[{":
+        obj = json.loads(t)
+
+        def buscar_lista(o):
+            if isinstance(o, list) and o and isinstance(o[0], dict):
+                return o
+            if isinstance(o, dict):
+                for v in o.values():
+                    r = buscar_lista(v)
+                    if r:
+                        return r
+            if isinstance(o, list):
+                for v in o:
+                    r = buscar_lista(v)
+                    if r:
+                        return r
+            return None
+        return buscar_lista(obj) or []
+    primera = t.splitlines()[0] if t else ""
+    sep = max((";", ",", "\t", "|"), key=primera.count)
+    return [dict(f) for f in csv.DictReader(io.StringIO(t), delimiter=sep)]
+
+
+_RE_FECHA = [
+    (re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})"), (1, 2, 3)),
+    (re.compile(r"^(\d{1,2})[-/](\d{1,2})[-/](\d{4})"), (3, 2, 1)),
+    (re.compile(r"^(\d{4})(\d{2})(\d{2})$"), (1, 2, 3)),
+]
+
+
+def fecha_iso(valor):
+    t = str(valor or "").strip()
+    for rx, (a, m, d) in _RE_FECHA:
+        g = rx.match(t)
+        if g:
+            return f"{g.group(a)}-{int(g.group(m)):02d}-{int(g.group(d)):02d}"
+    return None
+
+
+def adivinar_campos(filas):
+    """Descubre qué columna es la fecha, el municipio, la provincia, el nombre y el tipo."""
+    if not filas:
+        return {}
+    claves = list(filas[0].keys())
+    muestra = filas[: min(len(filas), 200)]
+
+    def primera(patrones, excluir=()):
+        for p in patrones:
+            for k in claves:
+                if k in excluir:
+                    continue
+                if re.search(p, k, re.I):
+                    return k
+        return None
+
+    fecha = None
+    for k in claves:
+        if sum(1 for f in muestra if fecha_iso(f.get(k))) > len(muestra) * 0.8:
+            fecha = k
+            break
+    campos = {"fecha": fecha}
+    campos["municipio"] = primera([r"municip", r"concejo", r"localidad", r"ayuntamiento", r"^nombre_?entidad", r"poblaci", r"entidad"], (fecha,))
+    campos["provincia"] = primera([r"provinc"], (fecha, campos["municipio"]))
+    campos["tipo"] = primera([r"^tipo", r"ambito", r"ámbito", r"clase", r"caracter", r"carácter"], (fecha, campos["municipio"], campos["provincia"]))
+    campos["nombre"] = primera([r"descrip", r"festividad", r"^fiesta", r"denomin", r"nombre_?fiesta", r"motivo", r"celebr", r"festiv", r"^nombre"],
+                               (fecha, campos["municipio"], campos["provincia"], campos["tipo"]))
+    return campos
