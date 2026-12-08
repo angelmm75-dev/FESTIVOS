@@ -3,7 +3,7 @@
 Fuente: «Fiestas locales y autonómicas del Principado de Asturias»
 https://datos.gob.es/es/catalogo/a03002951-fiestas-locales-autonomicas-principado-asturias
 """
-from _generico import leer_generico, tipo_contiene
+from lectores._generico import leer_generico, tipo_contiene
 
 BASE = "https://descargas.asturias.es/asturias/opendata/CulturayOcio/calendario/dataset_calendario_festivos"
 

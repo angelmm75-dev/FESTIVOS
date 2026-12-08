@@ -3,7 +3,7 @@
 Fuente: «Fiestas locales: Calendario de fiestas de carácter local»
 https://datos.gob.es/es/catalogo/a07002862-fiestas-locales-calendario-de-fiestas-de-caracter-local1
 """
-from _generico import leer_generico
+from lectores._generico import leer_generico
 
 DS = "fiestas-locales-calendario-de-fiestas-de-caracter-local"
 URLS = [
