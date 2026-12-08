@@ -12,6 +12,7 @@ import urllib.request
 from comun import construir_locales, nombre_limpio
 from municipios import buscar, indice_por_provincia, municipios_app, normalizar
 
+_info = {}
 URL = "https://opendata.euskadi.eus/contenidos/ds_eventos/calendario_laboral_{a}/opendata/calendario_laboral_{a}.json"
 
 
@@ -30,11 +31,19 @@ def _descargar(anio):
     pet = urllib.request.Request(URL.format(a=anio), headers={"User-Agent": "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"})
     try:
         with urllib.request.urlopen(pet, timeout=90) as r:
-            texto = r.read().decode("utf-8-sig").strip()
+            crudo = r.read()
     except urllib.error.HTTPError as e:
+        _info[anio] = f"HTTP {e.code}"
         if e.code == 404:  # el calendario de ese año aún no se ha publicado
             return []
         raise
+    for cod in ("utf-8-sig", "latin-1"):
+        try:
+            texto = crudo.decode(cod).strip()
+            break
+        except UnicodeDecodeError:
+            continue
+    _info[anio] = f"{len(crudo)} bytes, empieza: {texto[:120]!r}"
     if not texto.startswith("["):  # por si viene envuelto en jsonCallback(...)
         texto = texto[texto.index("["):texto.rindex("]") + 1]
     return json.loads(texto)
@@ -64,6 +73,7 @@ def leer(anio, datos_actuales=None):
     locales, diag = construir_locales("pva", filas, anio, datos_actuales)
     diag["filas"] = len(filas)
     diag["territoriales"] = territoriales
+    diag["descarga"] = _info.get(anio)
     diag["ejemplo"] = {k: locales.get(f"pva|{k}") for k in ("Bilbao", "Donostia/San Sebastián", "Vitoria-Gasteiz")}
     leer.diagnostico = diag
     return {"local": locales} if locales else None
