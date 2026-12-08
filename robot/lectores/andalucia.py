@@ -7,7 +7,7 @@ import json
 import os
 import urllib.request
 
-from municipios import indice, normalizar
+from municipios import buscar, indice_por_provincia, normalizar
 
 URL = "https://datos.juntadeandalucia.es/api/v0/work-calendar/all?format=json"
 _cache = None
@@ -48,14 +48,14 @@ def _fecha(valor):
 
 def _nombre(desc):
     d = str(desc or "").strip()
-    if not d or d.lower() in ("fiesta local", "local", "festivo local"):
+    if not d or d.lower().startswith(("fiesta local", "festivo local", "local")):
         return "Fiesta local"
     return d[:1].upper() + d[1:]
 
 
 def leer(anio, anterior=None):
     filas = _filas(_descargar())
-    idx = indice("and")
+    idx = indice_por_provincia("and")
     locales, sin_casar = {}, set()
     for f in filas:
         if str(f.get("type", "")).upper() != "LOCAL":
@@ -63,8 +63,8 @@ def leer(anio, anterior=None):
         fecha = _fecha(f.get("date"))
         if not fecha or not fecha.startswith(str(anio)):
             continue
-        prov, muni = normalizar(str(f.get("province", ""))), normalizar(str(f.get("municipality", "")))
-        nombre_app = idx.get((prov, muni)) or idx.get(("*", muni))
+        prov = normalizar(str(f.get("province", "")))
+        nombre_app = buscar(idx.get(prov, {}), str(f.get("municipality", "")))
         if not nombre_app:
             sin_casar.add(str(f.get("municipality")))
             continue

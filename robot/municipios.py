@@ -37,3 +37,35 @@ def indice(codigo):
             salida[(normalizar(prov), normalizar(nombre))] = nombre
             salida.setdefault(("*", normalizar(nombre)), nombre)
     return salida
+
+
+_ARTICULOS = {"el", "la", "los", "las", "villa", "de", "del"}
+
+
+def _palabras(n):
+    return [w for w in n.split() if w not in _ARTICULOS]
+
+
+def buscar(idx_prov, nombre):
+    """Busca un municipio aunque la Junta y la app lo escriban algo distinto
+    (p. ej. «LA VIÑUELA» / «Viñuela», «ALANÍS DE LA SIERRA» / «Alanís»).
+    idx_prov: {nombre_normalizado: nombre_app} de una provincia. Solo acepta un candidato único."""
+    n = normalizar(nombre)
+    if n in idx_prov:
+        return idx_prov[n]
+    pn = _palabras(n)
+    candidatos = []
+    for clave, app in idx_prov.items():
+        pc = _palabras(clave)
+        corto, largo = (pc, pn) if len(pc) <= len(pn) else (pn, pc)
+        if corto and largo[:len(corto)] == corto:
+            candidatos.append(app)
+    return candidatos[0] if len(candidatos) == 1 else None
+
+
+def indice_por_provincia(codigo):
+    """{provincia_normalizada: {municipio_normalizado: nombre_app}}"""
+    salida = {}
+    for prov, lista in municipios_app().get(codigo, {}).items():
+        salida[normalizar(prov)] = {normalizar(m): m for m in lista}
+    return salida
