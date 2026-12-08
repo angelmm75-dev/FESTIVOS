@@ -7,6 +7,7 @@ año es cada una y lee la lista «— Municipio: 3 de febrero y 15 de mayo.».
 El BOCM pide 10 segundos entre peticiones (robots.txt): el robot los respeta.
 """
 import html
+import os
 import json
 import re
 import time
@@ -22,6 +23,7 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 _RX_DIAS = re.compile(r"(\d{1,2})(?:\s*(?:,|y|e)\s*(\d{1,2}))?\s+de\s+(" + "|".join(MESES) + r")", re.I)
 _ultima = [0.0]
 _cache = {}
+_origen = []
 
 
 def _bocm(url):
@@ -66,8 +68,19 @@ def lista_municipios(texto_html, anio):
 
 def resoluciones(anio):
     """Identificadores BOCM (p. ej. 20251212-34) de la resolución del año y sus modificaciones."""
-    sede = bajar_texto(SEDE)
-    ids = sorted(set(re.findall(r"BOCM-(\d{8}-\d+)", sede, re.I)))
+    ids = set()
+    try:
+        ids.update(re.findall(r"BOCM-(\d{8}-\d+)", bajar_texto(SEDE), re.I))
+        _origen.append("sede electrónica")
+    except Exception as e:  # noqa: BLE001  (la sede a veces no deja entrar a programas)
+        _origen.append(f"sede no disponible ({e})")
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "madrid_resoluciones.json"), encoding="utf-8") as f:
+            ids.update(json.load(f).get(str(anio), []))
+            _origen.append("lista guardada")
+    except FileNotFoundError:
+        pass
+    ids = sorted(ids)
     buenas = []
     for i in ids:
         f = i[:8]
@@ -90,6 +103,7 @@ def leer(anio, datos_actuales=None):
     filas = [("Madrid", muni, f, "Fiesta local") for muni, fechas in por_muni.items() for f in fechas]
     locales, diag = construir_locales("mad", filas, anio, datos_actuales)
     diag["resoluciones"] = encontradas
+    diag["origen"] = list(_origen)
     diag["ejemplo"] = {k: locales.get(f"mad|{k}") for k in ("Madrid", "Alcalá de Henares", "Móstoles", "Getafe")}
     leer.diagnostico = diag
     return {"local": locales} if locales else None
