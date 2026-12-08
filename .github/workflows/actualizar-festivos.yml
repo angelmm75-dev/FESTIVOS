@@ -1,0 +1,29 @@
+name: Actualizar festivos
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # todos los lunes a las 6:17 (hora de España en invierno)
+  workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar boletines
+        run: python robot/actualizar.py
+      - name: Guardar cambios (solo en modo real)
+        run: |
+          if ! git diff --quiet festivos.json; then
+            git config user.name "robot-festivos"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add festivos.json
+            git commit -m "Festivos actualizados por el robot"
+            git push
+          fi
