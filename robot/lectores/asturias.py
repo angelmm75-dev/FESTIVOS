@@ -134,7 +134,9 @@ def leer(anio, datos_actuales=None):
         diag["aviso"] = f"No hay resolución guardada para {anio} en asturias_resoluciones.json"
         return None
     crudo, url = _bajar_pdf(ruta)
-    pares = lista_concejos(texto_pdf(crudo), anio)
+    texto = texto_pdf(crudo)
+    diag["muestra_texto"] = [l for l in texto.splitlines()][:80]  # para revisar cómo viene el PDF
+    pares = lista_concejos(texto, anio)
     filas = [("Asturias", c, fecha, nombre) for c, fiestas in pares for fecha, nombre in fiestas]
     locales, d = construir_locales("ast", filas, anio, datos_actuales)
     diag.update(d)
