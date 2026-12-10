@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Instalar lector de PDF
+        run: pip install pypdf==6.1.1
       - name: Revisar boletines
         run: python robot/actualizar.py
       - name: Guardar cambios (solo en modo real)
