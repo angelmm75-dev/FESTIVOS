@@ -51,10 +51,12 @@ def lista_municipios(texto, anio):
     salida, prov, no_casados = {}, None, []
     trozos = [t.strip() for t in re.split(r"\.\s+|\.$", texto)]
     for i, t in enumerate(trozos):
-        mp = re.search(r"provincia de (Badajoz|C[aá]ceres)\s*$", t, re.I)
+        mp = re.search(r"provincia de (Badajoz|C[aá]ceres)\b[\s.:]*", t, re.I)
         if mp:
             prov = normalizar(mp.group(1))
-            continue
+            t = t[mp.end():].strip()  # a veces la cabecera viene pegada al primer municipio
+            if not t:
+                continue
         nombre, fechas_txt = None, None
         if ":" in t:  # «Trasierra: 15 de junio y 29 de julio»
             a, b = t.rsplit(":", 1)
@@ -86,7 +88,10 @@ def leer(anio, datos_actuales=None):
         return None
     municipios, por_doc, no_casados = {}, [], []
     for url in urls:  # las modificaciones van detrás y mandan sobre lo anterior
-        parte, nc = lista_municipios(texto_pdf(bajar_bytes(url)), anio)
+        texto = texto_pdf(bajar_bytes(url))
+        parte, nc = lista_municipios(texto, anio)
+        if not parte:
+            diag.setdefault("muestra_sin_leer", texto.splitlines()[40:110])
         por_doc.append(f"{url}: {len(parte)} municipios")
         municipios.update(parte)
         no_casados += nc
