@@ -12,4 +12,4 @@ Solo hace falta rellenar las partes que el lector conoce. Si no encuentra nada
 """
 
 # Lista de lectores activos. Se iran añadiendo de uno en uno.
-ACTIVOS = ["andalucia", "cataluna", "pais_vasco", "asturias", "castilla_leon", "madrid", "galicia", "aragon", "murcia"]
+ACTIVOS = ["andalucia", "cataluna", "pais_vasco", "asturias", "castilla_leon", "madrid", "galicia", "aragon", "murcia", "canarias"]
