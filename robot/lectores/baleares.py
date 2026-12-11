@@ -100,6 +100,5 @@ def leer(anio, datos_actuales=None):
         "no_reconocidos": sin_casar[:20],
         "municipios_sin_datos": sorted({a for p in indice_por_provincia("bal").values() for a in p.values()} - set(municipios)),
         "ejemplo": {k: locales.get(f"bal|{k}") for k in ("Palma", "Calvià", "Eivissa", "Maó")},
-        "filas_formentera": [re.sub(r"\s+", " ", f)[:500] for f in re.findall(r"<tr\b.*?</tr>", pagina, re.S | re.I) if "ormentera" in f][:3],
     })
     return {"local": locales} if locales else None
