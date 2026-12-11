@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 5 * * 1"   # todos los lunes a las 6:17 (hora de España en invierno)
   workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
+    inputs:
+      solo:
+        description: "Revisar solo estas comunidades (p. ej. baleares). Vacío = todas"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,6 +24,8 @@ jobs:
       - name: Instalar lector de PDF
         run: pip install pypdf==6.1.1
       - name: Revisar boletines
+        env:
+          SOLO: ${{ github.event.inputs.solo }}
         run: python robot/actualizar.py
       - name: Guardar cambios (solo en modo real)
         run: |

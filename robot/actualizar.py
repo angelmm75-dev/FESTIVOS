@@ -63,7 +63,11 @@ def main():
     anios = [hoy.year, hoy.year + 1]
     if not lectores.ACTIVOS:
         informe("Todavía no hay lectores activos: no se ha consultado ningún boletín.")
-    for nombre in lectores.ACTIVOS:
+    # Para probar una sola comunidad sin esperar a todas: SOLO=baleares (botón «Run workflow»)
+    solo = [x.strip() for x in os.environ.get("SOLO", "").split(",") if x.strip()]
+    if solo:
+        informe(f"Solo se revisan: {', '.join(solo)}\n")
+    for nombre in (solo or lectores.ACTIVOS):
         try:
             modulo = importlib.import_module(f"lectores.{nombre}")
             for anio in anios:
