@@ -1,0 +1,10 @@
+{
+  "_explicacion": "Resoluciones del BOA con las fiestas locales de Aragón de cada año (la principal y, detrás, las complementarias, que mandan sobre lo anterior). El robot también las busca solo en la página de calendario laboral del Gobierno de Aragón; esta lista es la copia de seguridad.",
+  "2026": [
+    "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1421874360606",
+    "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1440857030505"
+  ],
+  "2027": [
+    "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808"
+  ]
+}
