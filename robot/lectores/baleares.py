@@ -21,6 +21,11 @@ from municipios import buscar, indice_por_provincia, normalizar
 LISTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "baleares_resoluciones.json")
 
 
+# Nombres o erratas de la web que no casan solos con los de la app
+OTROS_NOMBRES = {"ibiza": "Eivissa", "sant antoni de portamany": "Sant Antoni de Portmany",
+                 "san juan de labritja": "Sant Joan de Labritja", "san antonio abad": "Sant Antoni de Portmany"}
+
+
 def _parrafos(celda):
     """Textos de cada <p> de una celda (los <br> se quedan como saltos de línea)."""
     trozos = re.findall(r"<p\b[^>]*>(.*?)</p>", celda, re.S | re.I) or [celda]
@@ -42,9 +47,11 @@ def lista_municipios(pagina, anio):
         if len(celdas) < 2:
             continue
         nombre = re.search(r"<strong>(.*?)</strong>", celdas[0], re.S | re.I)
-        if not nombre:
-            continue
-        muni = " ".join(html.unescape(re.sub(r"<[^>]+>", "", nombre.group(1))).split())
+        if nombre:
+            muni = " ".join(html.unescape(re.sub(r"<[^>]+>", "", nombre.group(1))).split())
+        else:  # alguna fila viene sin negrita: el nombre es el primer párrafo
+            muni = next((p for p in _parrafos(celdas[0]) if p), "")
+        muni = OTROS_NOMBRES.get(normalizar(muni), muni)
         if re.search(r"\d", muni):
             continue
         app = buscar(todos, muni)
@@ -93,5 +100,6 @@ def leer(anio, datos_actuales=None):
         "no_reconocidos": sin_casar[:20],
         "municipios_sin_datos": sorted({a for p in indice_por_provincia("bal").values() for a in p.values()} - set(municipios)),
         "ejemplo": {k: locales.get(f"bal|{k}") for k in ("Palma", "Calvià", "Eivissa", "Maó")},
+        "filas_formentera": [re.sub(r"\s+", " ", f)[:500] for f in re.findall(r"<tr\b.*?</tr>", pagina, re.S | re.I) if "ormentera" in f][:3],
     })
     return {"local": locales} if locales else None
