@@ -16,7 +16,7 @@ import re
 
 from comun import bajar_texto, construir_locales
 from lectores.galicia import _fiestas, _texto_html, _RX_FECHA
-from municipios import indice_por_provincia, normalizar
+from municipios import buscar, indice_por_provincia, normalizar
 
 LISTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "canarias_resoluciones.json")
 
@@ -33,6 +33,14 @@ def _municipio(texto, exactos):
         app = exactos.get(normalizar(v))
         if app:
             return app
+    # Si no coincide exacto («VALSEQUILLO DE GRAN CANARIA» / «Valsequillo»), se acepta un parecido
+    # solo si la línea está en mayúsculas (así se escriben los municipios en el BOC)
+    letras = [c for c in texto if c.isalpha()]
+    if letras and all(c.isupper() for c in letras):
+        for v in _variantes(texto):
+            app = buscar(exactos, v)
+            if app:
+                return app
     return None
 
 
@@ -89,6 +97,7 @@ def leer(anio, datos_actuales=None):
     diag.update({
         "resoluciones": por_doc,
         "municipios_leidos": len(municipios),
+        "municipios_sin_datos": sorted({a for p in indice_por_provincia("can").values() for a in p.values()} - set(municipios)),
         "ejemplo": {k: locales.get(f"can|{k}") for k in ("Las Palmas de Gran Canaria", "Santa Cruz de Tenerife",
                                                          "San Cristóbal de La Laguna", "Arona")},
     })
