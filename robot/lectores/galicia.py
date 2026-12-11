@@ -16,6 +16,7 @@ import os
 import re
 
 from comun import bajar_texto, construir_locales, nombre_limpio
+from municipios import buscar, indice_por_provincia, normalizar
 
 LISTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "galicia_resoluciones.json")
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7,
@@ -78,6 +79,23 @@ def lista_concellos(texto, anio):
     return salida
 
 
+# Erratas del DOG que no se pueden casar de otra forma (nombre en el DOG -> nombre en la app)
+ERRATAS = {"Tomillo": "Tomiño"}
+
+
+def _casar(provincia, nombre):
+    """Busca el concello en la app probando con y sin artículo («Illa de Arousa» / «A Illa de Arousa»)."""
+    nombre = ERRATAS.get(nombre, nombre)
+    idx = indice_por_provincia("gal").get(normalizar(provincia), {})
+    if buscar(idx, nombre):
+        return nombre
+    sin = re.sub(r"^(A|O|As|Os)\s+", "", nombre)
+    for prueba in [sin] + [f"{a} {sin}" for a in ("A", "O", "As", "Os")]:
+        if buscar(idx, prueba):
+            return prueba
+    return nombre
+
+
 def leer(anio, datos_actuales=None):
     diag = {"anio": anio}
     leer.diagnostico = diag
@@ -94,7 +112,7 @@ def leer(anio, datos_actuales=None):
         parte = lista_concellos(_texto_html(bajar_texto(url)), anio)
         por_doc.append(f"{url}: {len(parte)} concellos")
         concellos.update(parte)
-    filas = [(prov, muni, fecha, nombre) for (prov, muni), fs in concellos.items() for fecha, nombre in fs]
+    filas = [(prov, _casar(prov, muni), fecha, nombre) for (prov, muni), fs in concellos.items() for fecha, nombre in fs]
     locales, d = construir_locales("gal", filas, anio, datos_actuales)
     diag.update(d)
     diag.update({
