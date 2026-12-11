@@ -47,7 +47,7 @@ def lista_municipios(texto, anio):
     todos = {}
     for p in idx.values():
         todos.update(p)
-    texto = _limpiar(texto)
+    texto = _limpiar(texto).replace(".-", ". ")  # 2026 escribía «ACEUCHAL.- 15 de mayo ...»
     salida, prov, no_casados = {}, None, []
     trozos = [t.strip() for t in re.split(r"\.\s+|\.$", texto)]
     for i, t in enumerate(trozos):
@@ -90,8 +90,6 @@ def leer(anio, datos_actuales=None):
     for url in urls:  # las modificaciones van detrás y mandan sobre lo anterior
         texto = texto_pdf(bajar_bytes(url))
         parte, nc = lista_municipios(texto, anio)
-        if not parte:
-            diag.setdefault("muestra_sin_leer", texto.splitlines()[40:110])
         por_doc.append(f"{url}: {len(parte)} municipios")
         municipios.update(parte)
         no_casados += nc
