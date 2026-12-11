@@ -30,7 +30,7 @@ _MES = "(" + "|".join(MESES) + ")"
 _RX_FECHA = re.compile(r"\b(\d{1,2})(?:\s*y\s*(\d{1,2}))?\s+de\s+" + _MES + r"\b", re.I)
 _RX_PROV = re.compile(r"(?:Relaci[oó]n de d[ií]as festivos[^.]{0,120}?)?provincia\s+de\s+(Huesca|Teruel|Zaragoza)", re.I)
 # Cabeceras y pies del BOA, y el código vertical del margen
-_RX_RUIDO = re.compile(r"bolet[ií]n oficial de arag[oó]n|^\s*n[uú]m\.\s*\d|^csv|^\d{1,2}/\d{1,2}/\d{4}|^\d{3,6}$", re.I)
+_RX_RUIDO = re.compile(r"bolet[ií]n oficial de arag[oó]n|n[uú]mero \d+\s*$|^\s*n[uú]m\.\s*\d|^csv|^\d{1,2}/\d{1,2}/\d{4}|^\d{3,6}$", re.I)
 
 
 def _descubrir(anio):
@@ -111,12 +111,13 @@ def lista_municipios(texto, anio):
         # Cada entrada empieza por «Nombre. » seguido de un número (la primera fecha)
         inicios = [x for x in re.finditer(r"(?:(?<=\. )|^)\s*([^.]{2,70}?)\.\s+(?=\d{1,2}\s*(?:y\s*\d{1,2}\s*)?de\s)", bloque)]
         for j, e in enumerate(inicios):
-            nombre = e.group(1).strip()
+            nombre = e.group(1).strip(" -–—•")
             cuerpo = bloque[e.end(): inicios[j + 1].start() if j + 1 < len(inicios) else len(bloque)]
             # cuerpo: «29 de enero y 5 de marzo. San Valero y Cincomarzada. »
             partes = (cuerpo.strip() + " ").split(". ")
             fechas = _fechas(partes[0], anio)
             if not fechas:
+                sin_casar.append(f"{nombre} ({prov}): sin fechas")
                 continue
             # «Almunia de Doña Godina (La)» o «Almunia de Doña Godina, La» -> «La Almunia de Doña Godina»
             nombre = re.sub(r"^(.*?)\s*(?:\((La|El|Los|Las)\)|,\s*(La|El|Los|Las))$",
@@ -151,7 +152,6 @@ def leer(anio, datos_actuales=None):
     municipios, sin_casar, por_doc = {}, [], []
     for url in urls:  # las complementarias van detrás y mandan sobre lo anterior
         texto = texto_pdf(_bajar_pdf(url))
-        diag.setdefault("muestra_texto", texto.splitlines()[:60])  # para revisar cómo viene el PDF
         parte, sc = lista_municipios(texto, anio)
         por_doc.append(f"{url}: {len(parte)} municipios")
         municipios.update(parte)
