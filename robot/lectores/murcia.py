@@ -13,9 +13,8 @@ import io
 import json
 import os
 import re
-import urllib.request
 
-from comun import AGENTE, construir_locales
+from comun import bajar_bytes, construir_locales
 
 LISTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "murcia_resoluciones.json")
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7,
@@ -26,9 +25,7 @@ _RX_FILA = re.compile(r"^\s*(\d{1,2})\s+(.+?)\s+" + _FECHA + r"\s+" + _FECHA + r
 
 
 def _bajar_pdf(url):
-    pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(pet, timeout=120) as r:
-        crudo = r.read()
+    crudo = bajar_bytes(url)
     if crudo[:5] != b"%PDF-":
         raise RuntimeError(f"{url} no es un PDF")
     return crudo

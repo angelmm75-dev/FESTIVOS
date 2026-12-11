@@ -19,9 +19,8 @@ import io
 import json
 import os
 import re
-import urllib.request
 
-from comun import AGENTE, construir_locales, nombre_limpio
+from comun import bajar_bytes, construir_locales, nombre_limpio
 from municipios import buscar, indice_por_provincia, normalizar
 
 SERVIDORES = ["https://miprincipado.asturias.es/bopa/", "https://www.asturias.es/bopa/"]
@@ -40,9 +39,7 @@ def _bajar_pdf(ruta):
     for base in SERVIDORES:
         url = base + ruta
         try:
-            pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
-            with urllib.request.urlopen(pet, timeout=120) as r:
-                crudo = r.read()
+            crudo = bajar_bytes(url)
             if crudo[:5] == b"%PDF-":
                 return crudo, url
             fallos.append(f"{url}: no es un PDF")

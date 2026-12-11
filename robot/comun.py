@@ -74,25 +74,28 @@ import urllib.request
 AGENTE = "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"
 
 
-def bajar_texto(url, intentos=3):
-    """Descarga una página. Si la web corta la conexión o da un error de su lado (5xx),
-    espera y lo vuelve a intentar (15 s y luego 45 s) antes de darse por vencido."""
+def bajar_bytes(url, intentos=3):
+    """Descarga un archivo. Si la web corta la conexión, tarda demasiado o da un error de su lado
+    (5xx), espera y lo vuelve a intentar (15 s y luego 45 s) antes de darse por vencido."""
     import http.client
     import time
     pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
     for intento in range(1, intentos + 1):
         try:
             with urllib.request.urlopen(pet, timeout=120) as r:
-                crudo = r.read()
-            break
+                return r.read()
         except urllib.error.HTTPError as e:
             if e.code < 500 or intento == intentos:
                 raise RuntimeError(f"HTTP {e.code} en {url}") from e
-        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
             if intento == intentos:
                 motivo = getattr(e, "reason", e)
                 raise RuntimeError(f"sin conexión con {url} tras {intentos} intentos: {motivo}") from e
         time.sleep(15 * 3 ** (intento - 1))
+
+
+def bajar_texto(url, intentos=3):
+    crudo = bajar_bytes(url, intentos)
     for cod in ("utf-8-sig", "cp1252", "latin-1"):
         try:
             return crudo.decode(cod)

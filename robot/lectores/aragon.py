@@ -16,9 +16,8 @@ import io
 import json
 import os
 import re
-import urllib.request
 
-from comun import AGENTE, bajar_texto, construir_locales, nombre_limpio
+from comun import bajar_bytes, bajar_texto, construir_locales, nombre_limpio
 from municipios import buscar, indice_por_provincia, normalizar
 
 PAGINA = "https://www.aragon.es/trabajo-y-relaciones-laborales/calendario-laboral"
@@ -52,9 +51,7 @@ def _descubrir(anio):
 
 
 def _bajar_pdf(url):
-    pet = urllib.request.Request(url, headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(pet, timeout=120) as r:
-        crudo = r.read()
+    crudo = bajar_bytes(url)
     if crudo[:5] != b"%PDF-":
         raise RuntimeError(f"{url} no es un PDF")
     return crudo
