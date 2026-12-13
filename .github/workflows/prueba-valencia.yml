@@ -6,10 +6,10 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Boletines Rioja Cantabria CLM
+      - name: Boletines CLM
         run: |
           UA="Mozilla/5.0 (robot-festivos)"
-          for h in web.larioja.org www.larioja.org boc.cantabria.es docm.jccm.es datosabiertos.castillalamancha.es datos.cantabria.es; do
-            echo "=== $h robots"; curl -sS -m 25 -A "$UA" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "https://$h/robots.txt"; grep -i "^disallow\|^user-agent" /tmp/r | head -12
+          for h in docm.jccm.es datosabiertos.castillalamancha.es datos.cantabria.es; do
+            echo "=== $h robots"; curl -sS -m 25 -A "$UA" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "https://$h/robots.txt" || true; grep -i "^disallow\|^user-agent" /tmp/r | head -12
             echo "--- portada"; curl -sSL -m 25 -A "$UA" -o /dev/null -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "https://$h/" || true
           done
