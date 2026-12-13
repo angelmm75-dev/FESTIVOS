@@ -1,0 +1,17 @@
+name: Prueba Valencia (temporal)
+on:
+  push:
+    branches: [prueba-valencia]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Normas para robots
+        run: |
+          for u in https://www.boe.es/robots.txt https://dogv.gva.es/robots.txt; do echo "=== $u"; curl -sS -m 30 -A "Mozilla/5.0 (robot-festivos)" "$u" | head -40; echo; done
+      - name: Copia del DOGV en el BOE
+        run: |
+          for u in "https://www.boe.es/ccaa/dogv/2025/10238/" "https://www.boe.es/ccaa/dogv/" "https://www.boe.es/ccaa/dogv/2025/" "https://www.boe.es/diario_boletines/" ; do
+            echo "=== $u"; curl -sSL -m 30 -A "Mozilla/5.0 (robot-festivos)" -o /tmp/p -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$u"
+            grep -o 'href="[^"]*"' /tmp/p | grep -i "dogv\|ccaa" | head -40
+          done
