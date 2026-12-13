@@ -6,12 +6,14 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Copia del BOR en el BOE
+      - name: BOR en HTML
         run: |
           UA="Mozilla/5.0 (robot-festivos)"
-          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
-          for u in https://www.boe.es/ccaa/bor/2026/160/l14689-14694.pdf https://boe.es/ccaa/bor/2026/160/l14689-14694.pdf; do
-            echo "=== $u"; curl -sSL -m 60 -A "$UA" -o /tmp/r.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" "$u" || true
-            pdftotext -layout /tmp/r.pdf - 2>/dev/null | grep -c "Fiestas" || true
-            pdftotext -layout /tmp/r.pdf - 2>/dev/null | sed -n '1,25p' || true
+          echo "=== robots web"; curl -sS -m 25 -A "$UA" https://web.larioja.org/robots.txt | grep -i "bor\|^user" | head
+          echo "=== robots www (bor genericos)"; curl -sS -m 25 -A "$UA" https://www.larioja.org/robots.txt | grep -iv "referencia=" | head -20
+          for u in "https://www.larioja.org/bor/es/boletines-nuevo?tipo=2&fecha=2026/08/21&referencia=41863576-1-HTML-579228-X" "https://web.larioja.org/bor-portada/boletin?n=160&fecha=2026-08-21"; do
+            echo "=== $u"; curl -sSL -m 60 -A "$UA" -o /tmp/p -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$u" || true
+            python3 -c "
+          import re,html;s=open('/tmp/p',encoding='utf-8',errors='replace').read();t=html.unescape(re.sub(r'<[^>]+>','\\n',s));t=re.sub(r'\\n\\s*\\n+','\\n',t)
+          i=t.find('Ábalos');print(t[i-300:i+900] if i>=0 else t[:600])"
           done
