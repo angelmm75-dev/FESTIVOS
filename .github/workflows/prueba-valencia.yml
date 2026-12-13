@@ -1,4 +1,4 @@
-name: Prueba Valencia (temporal)
+name: Prueba (temporal)
 on:
   push:
     branches: [prueba-valencia]
@@ -6,21 +6,12 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Robots BOE (final) y datos abiertos GVA
+      - name: BON Navarra
         run: |
-          curl -sS -m 30 https://www.boe.es/robots.txt -o /tmp/r; tail -25 /tmp/r
-          echo "=== robots dadesobertes"; curl -sS -m 30 https://dadesobertes.gva.es/robots.txt | head -20
-          for q in "festes%20locals" "fiestas%20locales" "calendari%20laboral" "festius"; do
-            echo "=== CKAN $q"
-            curl -sS -m 30 "https://dadesobertes.gva.es/api/3/action/package_search?q=$q&rows=10" -o /tmp/c -w "HTTP %{http_code}\n"
-            python3 -c "
-          import json;d=json.load(open('/tmp/c'))
-          for p in d['result']['results']: print('-',p['name'],'|',p['title'],'|',p.get('metadata_modified','')[:10],'|',[r.get('format') for r in p.get('resources',[])][:5])
-          " || head -c 300 /tmp/c
-          done
-      - name: Buscador del BOE (boletines autonómicos)
-        run: |
-          for u in "https://www.boe.es/buscar/boletines_autonomicos.php" "https://www.boe.es/ccaa/" "https://www.boe.es/ccaa/dogv/2025/10238/index.php"; do
-            echo "=== $u"; curl -sSL -m 30 -A "Mozilla/5.0 (robot-festivos)" -o /tmp/p -w "HTTP %{http_code} %{size_download}B\n" "$u"
-            grep -o '<form[^>]*>\|name="[^"]*"\|href="[^"]*ccaa[^"]*"' /tmp/p | head -40
+          UA="Mozilla/5.0 (robot-festivos)"
+          echo "=== robots"; curl -sS -m 30 -A "$UA" https://bon.navarra.es/robots.txt | head -30
+          for u in "https://bon.navarra.es/es/boletin/-/sumario/2025/241" "https://bon.navarra.es/es/ultimos-boletines" "https://bon.navarra.es/es/boletin/-/sumario/2026/240"; do
+            echo "=== $u"; curl -sSL -m 30 -A "$UA" -o /tmp/p -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$u"
+            grep -o 'href="[^"]*"' /tmp/p | grep -i "anuncio\|texto\|sumario" | sort -u | head -25
+            grep -o -i '[^>]\{0,120\}fiestas locales[^<]\{0,160\}' /tmp/p | head -5
           done
