@@ -6,10 +6,13 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Boletines CLM
+      - name: BOR La Rioja
         run: |
           UA="Mozilla/5.0 (robot-festivos)"
-          for h in docm.jccm.es datosabiertos.castillalamancha.es datos.cantabria.es; do
-            echo "=== $h robots"; curl -sS -m 25 -A "$UA" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "https://$h/robots.txt" || true; grep -i "^disallow\|^user-agent" /tmp/r | head -12
-            echo "--- portada"; curl -sSL -m 25 -A "$UA" -o /dev/null -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "https://$h/" || true
-          done
+          echo "=== robots ias1"; curl -sS -m 25 -A "$UA" https://ias1.larioja.org/robots.txt -w "\nHTTP %{http_code}\n" | head -15 || true
+          curl -sSL -m 60 -A "$UA" -o /tmp/r.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" "https://ias1.larioja.org/boletin/Bor_Boletin_visor_Servlet?referencia=41863576-1-PDF-579228" || true
+          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
+          pdfinfo /tmp/r.pdf | head -5 || true
+          pdftotext -layout /tmp/r.pdf /tmp/r.txt && wc -l /tmp/r.txt && sed -n '1,140p' /tmp/r.txt
+          echo "=== FINAL"; tail -40 /tmp/r.txt
+          echo "=== RAW"; pdftotext /tmp/r.pdf - | sed -n '1,90p'
