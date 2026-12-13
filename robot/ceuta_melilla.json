@@ -1,0 +1,13 @@
+{
+  "_explicacion": "Fiestas locales de Ceuta y Melilla (un solo municipio cada una). Cada año se añaden aquí las dos fechas nuevas, copiadas de su boletín oficial: Ceuta las publica en el BOCCE (resolución de la Delegación del Gobierno, hacia octubre) y Melilla en el BOME (calendario laboral del Consejo de Gobierno, hacia septiembre).",
+  "2027": {
+    "ceu": {
+      "fuente": "BOCCE nº 6.666, de 3 de noviembre de 2026 (Resolución de 28 de octubre de 2026, de la Delegación del Gobierno en Ceuta)",
+      "dias": [["2027-03-10", "Fiesta de culminación del Ramadán (Eid al-Fitr)"], ["2027-09-02", "Día de Ceuta"]]
+    },
+    "mel": {
+      "fuente": "BOME extraordinario nº 43, de 30 de septiembre de 2026, artículo 108 (calendario laboral 2027): https://bomemelilla.es/bome/descargar/BOME-AX-2026-108.pdf",
+      "dias": [["2027-09-08", "Día de Nuestra Señora la Virgen de la Victoria"], ["2027-09-17", "Día de Melilla"]]
+    }
+  }
+}

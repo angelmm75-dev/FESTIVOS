@@ -1,0 +1,4 @@
+{
+  "_explicacion": "Referencias de la versión web (HTML) del BOR con el «Calendario laboral de fiestas locales» de La Rioja de cada año. El robot las lee en web.larioja.org/bor-portada/boranuncio?n=REFERENCIA (la versión PDF, en ias1.larioja.org, no admite robots). Sale cada verano: en la página «Calendario de festivos laborales AAAA» de larioja.org/relaciones-laborales está el enlace; la referencia del PDF «...-1-PDF-NNNNNN» se convierte en «...-1-HTML-NNNNNN-X».",
+  "2027": ["41863576-1-HTML-579228-X"]
+}
