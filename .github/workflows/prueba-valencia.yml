@@ -6,12 +6,10 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: BON Navarra
+      - name: Boletines Rioja Cantabria CLM
         run: |
           UA="Mozilla/5.0 (robot-festivos)"
-          echo "=== robots"; curl -sS -m 30 -A "$UA" https://bon.navarra.es/robots.txt | head -30
-          for u in "https://bon.navarra.es/es/boletin/-/sumario/2025/241" "https://bon.navarra.es/es/ultimos-boletines" "https://bon.navarra.es/es/boletin/-/sumario/2026/240"; do
-            echo "=== $u"; curl -sSL -m 30 -A "$UA" -o /tmp/p -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$u"
-            grep -o 'href="[^"]*"' /tmp/p | grep -i "anuncio\|texto\|sumario" | sort -u | head -25
-            grep -o -i '[^>]\{0,120\}fiestas locales[^<]\{0,160\}' /tmp/p | head -5
+          for h in web.larioja.org www.larioja.org boc.cantabria.es docm.jccm.es datosabiertos.castillalamancha.es datos.cantabria.es; do
+            echo "=== $h robots"; curl -sS -m 25 -A "$UA" -o /tmp/r -w "HTTP %{http_code} %{size_download}B\n" "https://$h/robots.txt"; grep -i "^disallow\|^user-agent" /tmp/r | head -12
+            echo "--- portada"; curl -sSL -m 25 -A "$UA" -o /dev/null -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "https://$h/" || true
           done
