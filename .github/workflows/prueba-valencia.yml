@@ -6,13 +6,12 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: BOR La Rioja
+      - name: Copia del BOR en el BOE
         run: |
           UA="Mozilla/5.0 (robot-festivos)"
-          echo "=== robots ias1"; curl -sS -m 25 -A "$UA" https://ias1.larioja.org/robots.txt -w "\nHTTP %{http_code}\n" | head -15 || true
-          curl -sSL -m 60 -A "$UA" -o /tmp/r.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" "https://ias1.larioja.org/boletin/Bor_Boletin_visor_Servlet?referencia=41863576-1-PDF-579228" || true
           sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
-          pdfinfo /tmp/r.pdf | head -5 || true
-          pdftotext -layout /tmp/r.pdf /tmp/r.txt && wc -l /tmp/r.txt && sed -n '1,140p' /tmp/r.txt
-          echo "=== FINAL"; tail -40 /tmp/r.txt
-          echo "=== RAW"; pdftotext /tmp/r.pdf - | sed -n '1,90p'
+          for u in https://www.boe.es/ccaa/bor/2026/160/l14689-14694.pdf https://boe.es/ccaa/bor/2026/160/l14689-14694.pdf; do
+            echo "=== $u"; curl -sSL -m 60 -A "$UA" -o /tmp/r.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" "$u" || true
+            pdftotext -layout /tmp/r.pdf - 2>/dev/null | grep -c "Fiestas" || true
+            pdftotext -layout /tmp/r.pdf - 2>/dev/null | sed -n '1,25p' || true
+          done
