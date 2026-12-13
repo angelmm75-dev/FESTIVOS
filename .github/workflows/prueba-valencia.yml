@@ -18,6 +18,9 @@ jobs:
           d=json.load(open('festivos.json'))
           r={k:v for k,v in d['local'].items() if k.startswith('rio|')}
           print('municipios rioja:',len(r))
+          import sys; sys.path.insert(0,'robot'); from municipios import indice_por_provincia as i
+          todos=set(v for p in i('rio').values() for v in p.values())
+          print('FALTAN:', sorted(todos-{k.split('|')[1] for k in r}))
           for k in ['rio|Logroño','rio|Haro','rio|Calahorra','rio|Ajamil de Cameros','rio|Alesón','rio|Hornos de Moncalvillo','rio|Cervera del Río Alhama']:
               print(k, r.get(k))
           PY
