@@ -6,12 +6,21 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Normas para robots
+      - name: Robots BOE (final) y datos abiertos GVA
         run: |
-          for u in https://www.boe.es/robots.txt https://dogv.gva.es/robots.txt; do echo "=== $u"; curl -sS -m 30 -A "Mozilla/5.0 (robot-festivos)" "$u" | head -40; echo; done
-      - name: Copia del DOGV en el BOE
+          curl -sS -m 30 https://www.boe.es/robots.txt -o /tmp/r; tail -25 /tmp/r
+          echo "=== robots dadesobertes"; curl -sS -m 30 https://dadesobertes.gva.es/robots.txt | head -20
+          for q in "festes%20locals" "fiestas%20locales" "calendari%20laboral" "festius"; do
+            echo "=== CKAN $q"
+            curl -sS -m 30 "https://dadesobertes.gva.es/api/3/action/package_search?q=$q&rows=10" -o /tmp/c -w "HTTP %{http_code}\n"
+            python3 -c "
+          import json;d=json.load(open('/tmp/c'))
+          for p in d['result']['results']: print('-',p['name'],'|',p['title'],'|',p.get('metadata_modified','')[:10],'|',[r.get('format') for r in p.get('resources',[])][:5])
+          " || head -c 300 /tmp/c
+          done
+      - name: Buscador del BOE (boletines autonómicos)
         run: |
-          for u in "https://www.boe.es/ccaa/dogv/2025/10238/" "https://www.boe.es/ccaa/dogv/" "https://www.boe.es/ccaa/dogv/2025/" "https://www.boe.es/diario_boletines/" ; do
-            echo "=== $u"; curl -sSL -m 30 -A "Mozilla/5.0 (robot-festivos)" -o /tmp/p -w "HTTP %{http_code} %{size_download}B %{url_effective}\n" "$u"
-            grep -o 'href="[^"]*"' /tmp/p | grep -i "dogv\|ccaa" | head -40
+          for u in "https://www.boe.es/buscar/boletines_autonomicos.php" "https://www.boe.es/ccaa/" "https://www.boe.es/ccaa/dogv/2025/10238/index.php"; do
+            echo "=== $u"; curl -sSL -m 30 -A "Mozilla/5.0 (robot-festivos)" -o /tmp/p -w "HTTP %{http_code} %{size_download}B\n" "$u"
+            grep -o '<form[^>]*>\|name="[^"]*"\|href="[^"]*ccaa[^"]*"' /tmp/p | head -40
           done
