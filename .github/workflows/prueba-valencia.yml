@@ -6,21 +6,15 @@ jobs:
   probar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Robot solo La Rioja (sin guardar)
+      - name: BOP Guadalajara y Albacete
         run: |
-          cd robot && SOLO=rioja python3 actualizar.py; echo "salida=$?"
-          cd .. && python3 - <<'PY'
-          import json
-          d=json.load(open('festivos.json'))
-          r={k:v for k,v in d['local'].items() if k.startswith('rio|')}
-          print('municipios rioja:',len(r))
-          import sys; sys.path.insert(0,'robot'); from municipios import indice_por_provincia as i
-          todos=set(v for p in i('rio').values() for v in p.values())
-          print('FALTAN:', sorted(todos-{k.split('|')[1] for k in r}))
-          for k in ['rio|Logroño','rio|Haro','rio|Calahorra','rio|Ajamil de Cameros','rio|Alesón','rio|Hornos de Moncalvillo','rio|Cervera del Río Alhama']:
-              print(k, r.get(k))
-          PY
+          UA="Mozilla/5.0 (robot-festivos)"
+          sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
+          for h in boletin.dguadalajara.es bop.dipualba.es; do echo "=== robots $h"; curl -sS -m 25 -A "$UA" "https://$h/robots.txt" -w "\nHTTP %{http_code}\n" | head -15 || true; done
+          echo "=== GUADALAJARA"; curl -sSL -m 60 -A "$UA" -o /tmp/g.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf || true
+          pdfinfo /tmp/g.pdf | grep Pages || true
+          pdftotext -layout /tmp/g.pdf - | sed -n '1,60p' || true
+          echo "...FINAL"; pdftotext -layout /tmp/g.pdf - | tail -25 || true
+          echo "=== ALBACETE"; curl -sSL -m 60 -A "$UA" -o /tmp/a.pdf -w "HTTP %{http_code} %{size_download}B %{content_type}\n" https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008 || true
+          pdfinfo /tmp/a.pdf | grep Pages || true
+          pdftotext -layout /tmp/a.pdf - | sed -n '1,70p' || true
