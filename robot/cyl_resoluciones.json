@@ -2,19 +2,86 @@
   "_explicacion": "Fiestas locales de Castilla y León por provincia, de los boletines provinciales (BOP). Se usan mientras la Junta no las publique en sus datos abiertos. Salen en julio, con listas complementarias en octubre o noviembre que se añaden detrás (mandan sobre lo anterior). 'fuente': dirección del PDF, o nombre de un archivo guardado en robot/boletines/ si la web no admite robots. 'formato': ver robot/lectores/_boletin.py. 'desde'/'hasta': frases entre las que está la lista. 'alias': nombres que el boletín escribe distinto a la app.",
   "2027": {
     "Ávila": [
-      {"fuente": "https://www.diputacionavila.es/bops/2026/08-07-2026/08-07-2026_144826.pdf", "formato": "columnas", "desde": "LOCALIDAD FIESTAS"},
-      {"fuente": "https://www.diputacionavila.es/bops/2026/29-10-2026/29-10-2026_215526.pdf", "formato": "columnas", "desde": "Localidad Fiestas", "nombres": true}
+      {
+        "fuente": "https://www.diputacionavila.es/bops/2026/08-07-2026/08-07-2026_144826.pdf",
+        "formato": "columnas",
+        "desde": "LOCALIDAD FIESTAS"
+      },
+      {
+        "fuente": "https://www.diputacionavila.es/bops/2026/29-10-2026/29-10-2026_215526.pdf",
+        "formato": "columnas",
+        "desde": "Localidad Fiestas",
+        "nombres": true
+      }
     ],
     "León": [
-      {"fuente": "cyl_leon_2027.txt", "formato": "dos_puntos", "nombres": true},
-      {"fuente": "cyl_leon_2027_complemento.txt", "formato": "dos_puntos", "nombres": true}
+      {
+        "fuente": "cyl_leon_2027.txt",
+        "formato": "dos_puntos",
+        "nombres": true
+      },
+      {
+        "fuente": "cyl_leon_2027_complemento.txt",
+        "formato": "dos_puntos",
+        "nombres": true
+      }
     ],
     "Soria": [
-      {"fuente": "https://bop.dipsoria.es/index.php/mod.documentos/mem.descargar/fichero.documentos_BOPSoria_81_b6a61ca0%232E%23pdf", "formato": "dos_puntos", "desde": "localidades de la provincia de Soria[\\s\\S]*?ANEXO", "hasta": "\\nSoria, \\d"}
+      {
+        "fuente": "https://bop.dipsoria.es/index.php/mod.documentos/mem.descargar/fichero.documentos_BOPSoria_81_b6a61ca0%232E%23pdf",
+        "formato": "dos_puntos",
+        "desde": "localidades de la provincia de Soria[\\s\\S]*?ANEXO",
+        "hasta": "\\nSoria, \\d"
+      }
     ],
     "Zamora": [
-      {"fuente": "https://www.diputaciondezamora.es/opencms/export/sites/dipu-zamora/servicios/BOP/.Archivos/documentos/BOP/anuncios/2026/88/202601897.pdf", "formato": "columnas", "desde": "Localidad D[íi]a y mes", "nombres": true, "alias": {"abezanes": "Abezames"}},
-      {"fuente": "https://www.diputaciondezamora.es/opencms/export/sites/dipu-zamora/servicios/BOP/.Archivos/documentos/BOP/anuncios/2026/130/202602561.pdf", "formato": "columnas", "desde": "(?i)localidad d[íi]a y mes", "alias": {"ferreruela de tabara": "Ferreruela"}}
+      {
+        "fuente": "https://www.diputaciondezamora.es/opencms/export/sites/dipu-zamora/servicios/BOP/.Archivos/documentos/BOP/anuncios/2026/88/202601897.pdf",
+        "formato": "columnas",
+        "desde": "Localidad D[íi]a y mes",
+        "nombres": true,
+        "alias": {
+          "abezanes": "Abezames"
+        }
+      },
+      {
+        "fuente": "https://www.diputaciondezamora.es/opencms/export/sites/dipu-zamora/servicios/BOP/.Archivos/documentos/BOP/anuncios/2026/130/202602561.pdf",
+        "formato": "columnas",
+        "desde": "(?i)localidad d[íi]a y mes",
+        "alias": {
+          "ferreruela de tabara": "Ferreruela"
+        }
+      }
+    ],
+    "Palencia": [
+      {
+        "fuente": "cyl_palencia_2027.pdf",
+        "formato": "columnas",
+        "desde": "1ª FIESTA\\s+2ª FIESTA",
+        "solo_mayusculas": true
+      }
+    ],
+    "Salamanca": [
+      {
+        "fuente": "cyl_salamanca_2027.pdf",
+        "formato": "columnas",
+        "desde": "ENTIDAD LOCAL FECHA"
+      }
+    ],
+    "Segovia": [
+      {
+        "fuente": "cyl_segovia_2027.pdf",
+        "alias": {"honrrubia de la cuesta": "Honrubia de la Cuesta"},
+        "formato": "tabla_nombres",
+        "desde": "LOCALIDAD FECHA FESTIVIDAD"
+      }
+    ],
+    "Valladolid": [
+      {
+        "fuente": "cyl_valladolid_2027_complemento.pdf",
+        "formato": "columnas",
+        "desde": "1ª Fiesta 2ª Fiesta"
+      }
     ]
   }
 }

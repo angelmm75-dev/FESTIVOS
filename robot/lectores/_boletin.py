@@ -14,6 +14,9 @@ Hay dos formas de lista:
   «tabla»        Alarcón 20/01/2027 14/09/2027
                  Cuenca                            (municipio con pedanías en las líneas siguientes)
                  Nohales 17/04/2027 14/09/2027
+  «tabla_nombres» ABADES 04.06.2027 Romería 10.08.2027 San Lorenzo
+                   - CHATÚN 15.05.2027 Fiestas Locales 03.07.2027 Fiestas Locales   (pedanía)
+                 RIAZA* 11.05.2026 San Gregorio ...   (fechas de otro año, sin comunicar: no se usan)
 """
 import io
 import os
@@ -183,6 +186,35 @@ def _de_tabla(lineas, exacto, anio):
     return salida, otras
 
 
+_FECHA_PUNTOS = re.compile(r"(\d\d)\.(\d\d)\.(\d{4})")
+
+
+def _de_tabla_con_nombres(lineas, casar, anio):
+    """Filas «MUNICIPIO dd.mm.aaaa Fiesta dd.mm.aaaa Fiesta» -> ({municipio: [(fecha, nombre)]}, [descartadas])."""
+    salida, otras = {}, []
+    for linea in lineas:
+        marcas = list(_FECHA_PUNTOS.finditer(linea))
+        if not marcas or linea.startswith(("-", "–")):
+            continue
+        nombre = linea[:marcas[0].start()].strip(" *")
+        if any(m.group(3) != str(anio) for m in marcas):
+            otras.append(f"{nombre} (fechas de otro año)")
+            continue
+        for corto, largo in ((r"\bSTA\.", "SANTA"), (r"\bS\.", "SAN"), (r"\bM\.ª", "MARÍA"), (r"\bFDÑA\.", "FUENTIDUEÑA")):
+            nombre = re.sub(corto, largo, nombre)
+        app = casar(nombre)
+        if not app:
+            otras.append(nombre)
+            continue
+        fechas = []
+        for i, m in enumerate(marcas):
+            n = linea[m.end():marcas[i + 1].start() if i + 1 < len(marcas) else len(linea)].strip(" ,.")
+            n = "Fiesta local" if re.fullmatch(r"(?i)fiestas? locale?s?", n) or len(n) < 3 else nombre_limpio(n)
+            fechas.append((f"{m.group(3)}-{m.group(2)}-{m.group(1)}", n))
+        salida[app] = fechas
+    return salida, otras
+
+
 def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None, hasta=None,
                          solo_mayusculas=False):
     """idx: {nombre_normalizado: nombre_app} de la provincia.
@@ -213,6 +245,11 @@ def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None
                 aproximados.append(f"{nombre} -> {app}")
         return app
 
+    lineas = [re.sub(r"(?i)\bno comunicad[oa]\b", "", x).strip() for x in lineas]
+    lineas = [x for x in lineas if x]
+    if formato == "tabla_nombres":
+        salida, otras = _de_tabla_con_nombres(lineas, casar, anio)
+        return salida, otras, aproximados
     if formato == "tabla":
         salida, otras = _de_tabla(lineas, exacto, anio)
         return salida, otras, aproximados
