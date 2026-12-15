@@ -5,13 +5,16 @@ Cada Delegación Provincial publica en su BOP la lista de su provincia, una lín
     Albares                  14 y 18 junio
     Zarzuela de Galve        15 agosto
     ABENOJAR 15/may 24/jun                  (Ciudad Real)
-Los enlaces de cada año y provincia están en robot/clm_resoluciones.json.
+Los enlaces de cada año y provincia están en robot/clm_resoluciones.json. Los boletines que no
+admiten robots se guardan en robot/boletines/ y se describen en el mismo archivo, en «guardados»
+(se leen con las piezas comunes de _boletin.py).
 """
 import json
 import os
 import re
 
 from comun import construir_locales
+from lectores._boletin import filas_de_provincias
 from lectores.murcia import _bajar_pdf, texto_pdf
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +52,9 @@ def leer(anio, datos_actuales=None):
         del_anio = json.load(f).get(str(anio), {})
     diag = {"anio": anio, "provincias": sorted(del_anio)}
     filas = []
+    guardados = del_anio.pop("guardados", {})
+    if guardados:
+        filas, diag["guardados"] = filas_de_provincias("clm", guardados, anio)
     for provincia, urls in del_anio.items():
         for url in urls:
             nuevas = filas_del_texto(texto_pdf(_bajar_pdf(url)), provincia, anio)

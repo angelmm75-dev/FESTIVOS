@@ -1,0 +1,698 @@
+# Fiestas locales de Navarra para 2027. Resolución 584/2026, de 19 de noviembre (BON nº 243, de 4/12/2026, anuncio F2615141).
+# https://bon.navarra.es/es/anuncio/-/texto/2026/243/20 — Es la tabla del anexo, tal cual: localidad | fiesta.
+# Incluye municipios y concejos. Hay una sola fiesta local por localidad; la otra es el 3 de diciembre, San Francisco Javier (Día de Navarra),
+# común a toda la comunidad por la Resolución 232/2026, de 13 de mayo.
+ABÁIGAR | 22 de enero
+ABÁRZUZA | 16 de agosto
+ABAURREGAINA/ABAURREA ALTA | 30 de junio
+ABAURREPEA/ABAURREA BAJA | 15 de noviembre
+ABERIN | 20 de enero
+ABINZANO | 15 de mayo
+ABLITAS | 22 de julio
+ACEDO | 2 de diciembre
+ADIÓS | 30 de noviembre
+ADOÁIN | 7 de diciembre
+AGORRETA | 6 de septiembre
+AGUILAR DE CODÉS | 10 de julio
+AGUINAGA DE IZA | 3 de junio
+AIBAR | 6 de mayo
+AINTZIALDE ARIZKUN | 15 de mayo
+AIZKORBE | 7 de diciembre
+AIZOÁIN | 5 de febrero
+AIZPÚN | 2 de diciembre
+AKERRETA (Esteribar) | 13 de septiembre
+ALBIASU | 29 de septiembre
+ALDABA | 16 de agosto
+ALDATZ | 11 de noviembre
+ALDUNATE | 29 de diciembre
+ALKOTZ (Ultzama) | 27 de diciembre
+ALLI | 8 de septiembre
+ALLO | 22 de julio
+ALLOZ | 15 de mayo
+ALTSASU/ALSASUA | 29 de junio
+ALZÓRRIZ | 4 de febrero
+ALZUZA | 27 de diciembre
+AMATRIAIN | Lunes siguiente al primer domingo de mayo
+AMILLANO | 22 de noviembre
+AMUNARRIZQUETA | Lunes siguiente al primer domingo de mayo
+ANCÍN | 13 de octubre
+ANDOSILLA | 8 de septiembre
+AÑÉZCAR | 8 de septiembre
+ANOCIBAR | 18 de enero
+AÑORBE | 15 de mayo
+ANOZ (Ollo) | 15 de septiembre
+ANOZ | 2 de febrero
+ANSOÁIN | Viernes anterior al tercer domingo de septiembre
+ANTXORITZ | 8 de septiembre
+AOIZ | 29 de septiembre
+AOS | 6 de septiembre
+ARAMENDÍA (Allín) | Tercer sábado de septiembre
+ARANARACHE | 30 de agosto
+ARANDIGOYEN | 15 de mayo
+ARANGUREN | 25 de junio
+ARANO | 16 de agosto
+ARANTZA | Viernes de carnaval
+ARAS | 20 de enero
+ARAZURI (Olza) | 30 de agosto
+ARBEIZA (Allín) | Tercer sábado de agosto
+ARBIZU | 24 de junio
+ARBONIÉS | 15 de mayo
+ARDAITZ | 15 de mayo
+ARDANAZ (Egüés) | 22 de enero
+ARDANAZ (Izagaondoa) | 15 de mayo
+ARELLANO | 8 de marzo
+ARESO | 29 de junio
+ARGUEDAS | 27 de diciembre
+ARGUIÑANO | 15 de noviembre
+ARGUIÑÁRIZ | 15 de mayo
+ARIA | 30 de noviembre
+ARIBE | 9 de diciembre
+ARÍSTREGUI | 8 de junio
+ARITZU | 13 de septiembre
+ARIZ | 12 de noviembre
+ARIZALA | 25 de noviembre
+ARIZALETA | 1 de diciembre
+ARLEGUI | 8 de septiembre
+ARMAÑANZAS | 15 de mayo
+ARÓSTEGUI | 18 de agosto
+ARRAITZORKIN | 16 de agosto
+ARRAIZA | 1 de octubre
+ARRARATS | 29 de junio
+ARRE (Ezcabarte) | 18 de noviembre
+ARRIBE | 29 de septiembre
+ARRIETA | 12 de agosto
+ARRÓNIZ | 8 de septiembre
+ARRUAZU | 29 de junio
+ARRUITZ | 10 de julio
+ARTAIZ | 15 de noviembre
+ARTAJO | 18 de agosto
+ARTAJONA | 29 de noviembre
+ARTARIAIN | Lunes siguiente al primer domingo de mayo
+ARTAVIA | Primer sábado de septiembre
+ARTAZA | Segundo lunes de agosto
+ARTÁZCOZ | 11 de noviembre
+ARTAZU | 15 de mayo
+ARTEAGA | 15 de mayo
+ARTETA | 28 de mayo
+ARTICA | 4 de septiembre
+ARTIEDA | 20 de septiembre
+ARTOZQUI | 13 de diciembre
+ARZOZ | 22 de noviembre
+ASARTA | Tercer sábado de septiembre
+ASIÁIN | 15 de mayo
+ASPURZ | 23 de noviembre
+ASTITZ | 26 de julio
+ASTRÁIN | 27 de septiembre
+ATALLU | 30 de agosto
+ATEZ | 29 de noviembre
+ATONDO | 12 de noviembre
+AURITZ/BURGUETE | 7 de diciembre
+AURIZBERRI/ESPINAL | 26 de agosto
+AUZA | 11 de noviembre
+AYECHU | 11 de octubre
+AYEGUI | 3 de septiembre
+AYESA | 15 de noviembre
+AZAGRA | 8 de septiembre
+AZANZA | 15 de noviembre
+AZCONA | 15 de mayo
+AZKARATE | 7 de julio
+AZOZ (Ezcabarte) | 10 de agosto
+AZPA (Egüés) | 12 de noviembre
+AZPARREN | 15 de noviembre
+AZPIROTZ | 3 de agosto
+AZQUETA | 19 de agosto
+AZUELO | 23 de abril
+BADOSTÁIN | 30 de septiembre
+BAKAIKU | 24 de junio
+BALLARIAIN | 29 de junio
+BAQUEDANO | Segundo viernes de septiembre
+BARAIBAR | 29 de septiembre
+BARAÑÁIN | 27 de diciembre
+BARÁSOAIN | 24 de agosto
+BARBARIN | 18 de noviembre
+BARGOTA | 20 de enero
+BARILLAS | 5 de agosto
+BARÍNDANO | Cuarto viernes de julio
+BAZTAN | 29 de octubre
+BEARIN | 15 de noviembre
+BEASOAIN | 25 de agosto
+BEIRE | 25 de noviembre
+BELASCOÁIN | 16 de agosto
+BELZUNCE | 15 de diciembre
+BENEGORRI | Lunes siguiente al primer domingo de mayo
+BEORBURU | 27 de octubre
+BEORTEGUI | 15 de mayo
+BERA | 3 de agosto
+BERAMENDI | 29 de septiembre
+BERASÁIN | 12 de julio
+BERBINZANA | 15 de mayo
+BERIÁIN | 11 de noviembre
+BERRIOPLANO | 7 de julio
+BERRIOSUSO | 10 de diciembre
+BERRIOZAR | 27 de diciembre
+BERROYA | 15 de mayo
+BERUETE | 24 de junio
+BETELU | 29 de junio
+BEUNZA (Atez) | 21 de junio
+BÉZQUIZ (Leoz) | Lunes siguiente al primer domingo de mayo
+BIDAURRETA | 7 de enero
+BIGÜÉZAL | 15 de mayo
+BIZKARRETAGERENDIAIN | 15 de mayo
+BIURRUN | 8 de septiembre
+BUÑUEL | 18 de enero
+BURGUI | Lunes de Pentecostés
+BURLADA | 24 de junio
+BURUTAIN | 2 de julio
+CABANILLAS | 16 de agosto
+CABREDO | 8 de septiembre
+CADREITA | 18 de enero
+CAPARROSO | 26 de abril
+CÁRCAR | 29 de septiembre
+CARCASTILLO | 9 de agosto
+CASCANTE | 25 de mayo
+CÁSEDA | 5 de febrero
+CASTEJÓN | 28 de junio
+CASTILLONUEVO | 12 de noviembre
+CEMBORÁIN (Unciti) | 15 de diciembre
+CIÁURRIZ | 18 de enero
+CIGANDA (Atez) | 6 de septiembre
+CINTRUÉNIGO | 24 de junio
+CIRAUQUI | 15 de mayo
+CIRIZA | 29 de septiembre
+CIZUR MENOR | 3 de marzo
+CORDOVILLA | 24 de septiembre
+CORELLA | 29 de septiembre
+CORTES | 29 de septiembre
+DESOJO | 8 de septiembre
+DICASTILLO | 15 de mayo
+DOMEÑO | 15 de mayo
+DONAMARIA | 18 de agosto
+DONEZTEBE/SANTESTEBAN | 29 de junio
+DORRAO/TORRANO | 16 de agosto
+ECALA (Améscoa Baja) | Último viernes de septiembre
+ECAY (Lónguida) | 15 de noviembre
+ECHAGUE (Olóriz) | 7 de octubre
+ECHARREN (Guirguillano) | 15 de mayo
+ECHARRI | 3 de agosto
+ECHÁVARRI (Allín) | 18 de agosto
+EGIARRETA | 4 de octubre
+EGILLOR | 25 de agosto
+EGOZKUE (Anue) | 4 de octubre
+EGUARAS (Atez) | 15 de noviembre
+EGÜÉS | 11 de noviembre
+EKAI (Arakil) | 4 de octubre
+EL BUSTO | 30 de noviembre
+ELCANO (Egüés) | 8 de octubre
+ELCARTE (Berrioplano) | 8 de septiembre
+ELCOAZ (Urraul Alto) | 30 de diciembre
+ELGORRIAGA | 29 de junio
+ELÍA (Egüés) | 19 de agosto
+ELORZ | 16 de agosto
+ELTSO (Ultzama) | 23 de agosto
+ELTZABURU (Ultzama) | 2 de septiembre
+ENDÉRIZ (Olaibar) | 30 de diciembre
+ENÉRIZ | 15 de mayo
+EPAROZ (Urraul Alto) | 7 de diciembre
+ERANSUS (Egüés) | Festividad de la Ascensión
+ERASO (Imotz) | 25 de agosto
+ERATSUN | 13 de septiembre
+ERAUL (Yerri) | 1 de octubre
+ERBITI | 8 de septiembre
+ERDOZÁIN (Lónguida) | 9 de agosto
+ERICE (Atez) | 15 de noviembre
+ERICE | 30 de noviembre
+ERRAZKIN (Larraun) | 6 de agosto
+ERREA (Sarasíbar) | 11 de octubre
+ERRO | 7 de diciembre
+ERROTZ (Arakil) | 12 de mayo
+ESLAVA | 29 de septiembre
+ESNOTZ (Erro) | 15 de mayo
+ESPARZA (Galar) | 16 de septiembre
+ESPARZA (Salazar) | 30 de noviembre
+ESPOZ | 15 de mayo
+ESPRONCEDA | 29 de septiembre
+ESQUIROZ (Galar) | 19 de agosto
+ESTELLA-LIZARRA | 25 de mayo
+ESTENOZ (Guesálaz) | 15 de noviembre
+ETAYO | 16 de agosto
+ETSAIN (Anue) | Primer sábado de agosto
+ETULAIN | 6 de septiembre
+ETXALAR | Martes de carnaval
+ECHÁLAZ | 12 de noviembre
+ETXALEKU | 3 de septiembre
+ETXARREN (Arakil) | 26 de enero
+ETXARRI (Larraun) | 14 de septiembre
+ETXARRI ARANATZ | 14 de junio
+ETXAURI | 10 de diciembre
+ETXEBERRI (Arakil) | 13 de septiembre
+EUGI | 1 de septiembre
+EULATE | 25 de junio
+EULZ | Primer sábado de septiembre
+EUSA | 27 de diciembre
+EZCABA | 13 de octubre
+EZCÁNIZ | 27 de octubre
+EZCÁROZ | 18 de noviembre
+EZKIROTZ (Esteríbar) | 20 de septiembre
+EZKURRA | 1 de diciembre
+EZPROGUI | 15 de mayo
+FALCES | 9 de noviembre
+FITERO | 15 de marzo
+FONTELLAS | 4 de septiembre
+FUNES | 15 de mayo
+FUSTIÑANA | 6 de agosto
+GABARDERAL | 12 de febrero
+GAINTZA (Araitz) | 11 de noviembre
+GALAR | 8 de septiembre
+GALBARRA | 30 de junio
+GALDEANO (Allín) | 30 de julio
+GALDÚROZ (Lizoain) | 13 de mayo
+GALLIPIENZO | 20 de septiembre
+GALLUÉS | 24 de septiembre
+GANUZA (Metauten) | Tercer sábado de septiembre
+GARAIOA | 30 de noviembre
+GARCIRIÁIN (Juslapeña) | 1 de julio
+GARDE | 8 de septiembre
+GARÍNOAIN | 8 de septiembre
+GARÍSOAIN | 13 de septiembre
+GARRALDA | 27 de diciembre
+GARRUÉS (Ezcabarte) | 9 de diciembre
+GARTZARON | 16 de agosto
+GASCUE | 18 de enero
+GASTIÁIN (Lana) | 19 de julio
+GAZÓLAZ | 8 de septiembre
+GENDULAIN (Esteribar) | 11 de octubre
+GENEVILLA | 21 de octubre
+GERENDIAIN (Ultzama) | 10 de agosto
+GOIZUETA | Martes de carnaval
+GOLDARATZ | 8 de septiembre
+GOLLANO | 18 de agosto
+GOÑI | 7 de enero
+GORRAIZ | 30 de diciembre
+GORRITI (Larráun) | 24 de agosto
+GORRONTZ OLANO (Ultzama) | 17 de agosto
+GREZ | 26 de mayo
+GROCIN (Yerri) | 15 de mayo
+GUELBENZU | 18 de enero
+GUEMBE | 10 de diciembre
+GUENDULÁIN (Odieta) | 11 de octubre
+GUERENDIÁIN (Elorz) | 24 de junio
+GUERGUITIÁIN (Izagaondoa) | 15 de mayo
+GÜESA | 27 de diciembre
+GUIRGUILLANO | 15 de mayo
+GULINA | 29 de junio
+HIRIBERRI/VILLANUEVA | 13 de septiembre
+HIRIBERRI/VILLANUEVA DE AEZKOA | 5 de julio
+HUARTE | Tercer lunes de septiembre
+IBERO | 16 de agosto
+IBILCIETA | 11 de noviembre
+IBIRICU (Egüés) | 30 de junio
+IBIRICU (Yerri) | 29 de diciembre
+ICIZ | 27 de septiembre
+IDOATE | 15 de mayo
+IDOCIN | 4 de octubre
+IDOI | 4 de octubre
+IGAL (Güesa) | 22 de enero
+IGANTZI | 29 de septiembre
+IGOA (Basaburua) | 8 de septiembre
+IGUZQUIZA | 28 de junio
+IHABAR | 29 de diciembre
+IHABEN | 8 de septiembre
+ILARRATZ (Esteríbar) | 20 de enero
+ILARREGI (Ultzama) | 29 de septiembre
+ILOZ (Lizoain) | 19 de enero
+ILUNDÁIN | 25 de junio
+ILURDOTZ | 11 de octubre
+ILZARBE (Ollo) | 29 de septiembre
+IMARCOAIN (Elorz) | 11 de noviembre
+IMIRIZALDU | 8 de octubre
+IMIZCOZ (Arce) | 4 de octubre
+INBULUZKETA (Esteríbar) | 12 de noviembre
+INDURÁIN | 15 de mayo
+INTZA (Araitz) | 8 de septiembre
+IRACHETA (Leoz) | Lunes siguiente al primer domingo de mayo
+IRAGI (Esteríbar) | 17 de septiembre
+IRAIZOTZ (Ultzama) | 11 de noviembre
+IRAÑETA | 30 de agosto
+IRIBAS (Larraun) | 30 de agosto
+IRISO (Izagaondoa) | 15 de mayo
+IROTZ (Esteríbar) | 2 de junio
+IRUJO (Guesálaz) | 22 de noviembre
+IRUÑELA (Yerri) | 16 de septiembre
+IRURE (Esteríbar) | 10 de septiembre
+IRUROZQUI (Urraul Alto) | 10 de septiembre
+IRURRE (Guesálaz) | 18 de agosto
+IRURTZUN | 11 de noviembre
+ISABA | 16 de septiembre
+ISO (Romanzado) | 15 de mayo
+ITOIZ (Lónguida) | 13 de diciembre
+ITSASO (Basaburua) | 14 de septiembre
+ITUREN | Lunes de carnaval
+ITURGOYEN (Guesálaz) | 15 de diciembre
+ITURMENDI | 16 de julio
+IZA | 15 de septiembre
+IZAGAONDOA | 15 de mayo
+IZAL (Gallués) | 23 de enero
+IZALZU | 29 de septiembre
+IZCO (Ibargoiti) | 4 de octubre
+IZCUE (Olza) | 15 de mayo
+IZU (Olza) | 7 de octubre
+IZURDIAGA (Arakil) | 18 de agosto
+IZURZU (Guesálaz) | 2 de diciembre
+JANARIZ (Lizoain) | 15 de mayo
+JAUNTSARATS (Basaburua) | 16 de agosto
+JAURRIETA | 21 de junio
+JAVERRI (Lónguida) | 29 de diciembre
+JAVIER | 29 de diciembre
+JUSLAPEÑA | 7 de julio
+LABAIEN | 2 de agosto
+LABEAGA (Igúzquiza) | 29 de junio
+LABIANO | 25 de junio
+LACAR | 19 de abril
+LAKAINAPEZBORRO | 4 de octubre
+LAKUNTZA | 20 de enero
+LANTZ | 15 de septiembre
+LAPOBLACIÓN | 16 de agosto
+LAQUIDAIN (Aranguren) | 25 de junio
+LARRAGA | 29 de septiembre
+LARRAGUETA | 27 de diciembre
+LARRAINTZAR | 29 de junio
+LARRANGOZ (Lónguida) | 26 de agosto
+LARRAONA | 19 de julio
+LARRASOAÑA | 8 de septiembre
+LARRAYA (Cizur) | 18 de noviembre
+LARRAYOZ | Primer lunes de septiembre
+LARRIÓN (Allín) | 18 de agosto
+LARUNBE | 20 de enero
+LATASA (Imotz) | 3 de septiembre
+LATASA (Odieta) | 18 de enero
+LAZAGURRÍA | 15 de mayo
+LEACHE | 15 de mayo
+LEAZKUE (Anue) | 18 de agosto
+LEGARDA | 15 de mayo
+LEGARIA | 11 de noviembre
+LEGASA | 28 de agosto
+LEITZA | 25 de enero
+LEKUNBERRI | 24 de junio
+LEOZ | Lunes siguiente al primer domingo de mayo
+LERANOTZ | 13 de septiembre
+LERATE | 2 de julio
+LERGA | 11 de noviembre
+LERÍN | 7 de diciembre
+LERRUZ | 15 de mayo
+LESAKA | 7 de julio
+LETE | 12 de noviembre
+LEYUN | 15 de mayo
+LEZAUN | 29 de junio
+LIEDENA | 22 de julio
+LINTZOAIN | 15 de mayo
+LIZARRAGA (Ergoiena) | 23 de noviembre
+LIZARRAGA (Izagaondoa) | 15 de mayo
+LIZARRAGABENGOA | 29 de junio
+LIZASO (Ultzama) | 28 de octubre
+LIZASOÁIN (Olza) | 8 de septiembre
+LIZOÁIN | 15 de mayo
+LODOSA | 2 de agosto
+LOIZU | 15 de mayo
+LORCA (Yerri) | 15 de mayo
+LOS ARCOS | 17 de mayo
+LOZA (Berrioplano) | 14 de septiembre
+LUMBIER | 15 de mayo
+LUQUIN | 11 de noviembre
+LUZAIDE/VALCARLOS | 23 de julio
+MADOTZ (Larráun) | 24 de junio
+MAÑERU | 15 de mayo
+MAKIRRIAIN (Ezcabarte) | 11 de noviembre
+MAQUIRRIAIN (Leoz) | Lunes siguiente al primer domingo de mayo
+MARAÑÓN | 16 de agosto
+MARCALÁIN | 30 de septiembre
+MARCILLA | 5 de agosto
+MEANO | 14 de junio
+MÉLIDA | 26 de julio
+MENDAVIA | Lunes de Pentecostés
+MENDAZA | 24 de mayo
+MENDIGORRIA | 9 de febrero
+MENDILIBARRI (ANCIN) | 30 de noviembre
+MENDIOROZ (Lizoain) | 15 de mayo
+MENDIVIL (Olóriz) | 29 de septiembre
+MEOZ (Lónguida) | 5 de julio
+METAUTEN | 10 de septiembre
+MEZKIRITZ | 15 de mayo
+MILAGRO | 3 de febrero
+MIRAFUENTES | 13 de diciembre
+MIRANDA DE ARGA | 22 de marzo
+MONREAL | 8 de septiembre
+MONTEAGUDO | 8 de septiembre
+MORENTIN | 29 de mayo
+MUÉS | 3 de septiembre
+MUEZ | 13 de diciembre
+MUGIRO (Larráun) | 29 de junio
+MUGUETA (Lónguida) | 15 de noviembre
+MUNÁRRIZ (Goñi) | 13 de diciembre
+MUNETA (Allín) | Segundo sábado de septiembre
+MUNIÁIN DE GUESÁLAZ | 30 de noviembre
+MUNIÁIN DE LA SOLANA | 21 de enero
+MURCHANTE | 16 de agosto
+MURIETA | 3 de agosto
+MURILLO (Lónguida) | 19 de agosto
+MURILLO BERROYA | 19 de agosto
+MURILLO EL CUENDE | 2 de septiembre
+MURILLO EL FRUTO | 21 de octubre
+MURILLO YERRI | 15 de mayo
+MURU ASTRÁIN | 27 de diciembre
+MURUARTE DE RETA | 2 de septiembre
+MURUGARREN | 22 de noviembre
+MURUZABAL | 15 de mayo
+MUSKITZ | 11 de noviembre
+MUTILVA | 25 de junio
+MUZQUI (Guesálaz) | 25 de enero
+NAGORE (Arce) | 11 de enero
+NAJURIETA | 23 de diciembre
+NAPAL | 15 de mayo
+NARBARTE | 23 de agosto
+NARCUE (Lana) | 17 de noviembre
+NARDUÉS ALDUNATE (Urraul Bajo) | 29 de diciembre
+NARDUÉS ANDURRA (Urraul Bajo) | 15 de noviembre
+NAVASCUES | 10 de julio
+NAVAZ (Juslapeña) | 15 de septiembre
+NAZAR | 13 de diciembre
+NOÁIN (VALLE DE ELORZ) | 29 de septiembre
+NUIN (Juslapeña) | 15 de noviembre
+OBANOS | 30 de agosto
+OCHAGAVÍA | 27 de diciembre
+OCHOVI | 26 de junio
+OCO | 12 de noviembre
+ODERITZ (Larraun) | 10 de agosto
+ODIETA | 16 de enero
+OIEREGI | 24 de junio
+OITZ | 8 de septiembre
+OLAGÜE (Anue) | 25 de junio
+OLAIBAR | 27 de diciembre
+OLAIZ | 27 de diciembre
+OLAVE | 27 de diciembre
+OLAVERRI | 25 de agosto
+OLAZ (Egüés) | 30 de junio
+OLAZ SUBIZA (Galar) | 9 de septiembre
+OLAZTI/OLAZAGUTIA | 26 de julio
+OLCOZ | 29 de septiembre
+OLEJUA | 26 de julio
+OLITE | 26 de agosto
+OLLACARIZQUETA | 10 de septiembre
+OLLETA | Lunes siguiente al primer domingo de mayo
+OLLO | 8 de septiembre
+OLLOBARREN (Metauten) | 15 de mayo
+OLLOGOYEN (Metauten) | 12 de noviembre
+OLLOKI | 10 de mayo
+OLÓRIZ | 24 de agosto
+OLZA | 24 de agosto
+ONGOZ (Urraul Alto) | 10 de diciembre
+ORBAIZETA | 29 de junio
+ORBAIZ | 2 de julio
+ORBARA | 16 de agosto
+ORICÁIN (Ezcabarte) | 26 de julio
+ORICIN (Olóriz) | 30 de noviembre
+ORÍSOAIN | 11 de noviembre
+ORIZ | 8 de septiembre
+ORKOIEN | 29 de septiembre
+OROKIETA (Basaburua) | 11 de agosto
+ORONDRITZ | 15 de mayo
+ORONZ | 12 de marzo
+ORORBIA (Olza) | 7 de enero
+OROTZBETELU | 18 de junio
+ORRADRE | 15 de mayo
+ORREAGA/RONCESVALLES | 8 de septiembre
+ORRIO (Ezcabarte) | 24 de junio
+OSA (Ezcabarte) | 4 de octubre
+OSACÁIN | 22 de diciembre
+OSACAR | 17 de diciembre
+OSINAGA | 8 de septiembre
+OSKOTZ | 29 de julio
+OSTERITZ | 20 de enero
+OSTIZ (Odieta) | 18 de enero
+OTANO | 17 de mayo
+OTEIZA (Berrioplano) | 24 de junio
+OTEIZA | 29 de septiembre
+OTIÑANO | 11 de noviembre
+OSCÁRIZ (Lizoain) | 15 de mayo
+OZCOIDI (Urraúl alto) | 28 de junio
+PAMPLONA | 29 de noviembre
+PATERNÁIN | 11 de noviembre
+PERALTA | 3 de febrero
+PETILLA DE ARAGÓN | 12 de noviembre
+PIEDRAMILLERA | 15 de diciembre
+PITILLAS | 29 de junio
+PUENTE LA REINA | 26 de julio
+PUEYO | 24 de julio
+RADA | 15 de mayo
+REDÍN | 15 de mayo
+RETA (Izagaondoa) | 15 de mayo
+RIBAFORADA | 24 de agosto
+RIEZU (Yerri) | 4 de febrero
+RIPA | 18 de enero
+RÍPODAS (Urraúl alto) | 5 de febrero
+ROCAFORTE | 24 de agosto
+RONCAL | 27 de diciembre
+SADA | 22 de enero
+SAGASETA | 19 de abril
+SAGÜÉS (Cizur) | 29 de septiembre
+SAGÜÉS (Egüés) | 19 de abril
+SAIGOTS (Esteríbar) | 31 de mayo
+SALDIAS | 28 de junio
+SALDISE | 10 de mayo
+SALINAS DE IBARGOITI | 4 de octubre
+SALINAS DE ORO | 29 de septiembre
+SALINAS DE PAMPLONA | 8 de septiembre
+SAN ADRIÁN | 8 de septiembre
+SAN ISIDRO DEL PINAR | 15 de mayo
+SAN MARTÍN DE AMESCOA | 2.º viernes de noviembre
+SAN MARTÍN DE UNX | 11 de noviembre
+SAN VICENTE (Urraul Bajo) | 11 de octubre
+SANGÜESA | 20 de enero
+SÁNSOAIN (Leoz) | 4 de mayo
+SANSOÁIN (Urraul Bajo) | 11 de octubre
+SANSOÁIN | Lunes siguiente al primer domingo de mayo
+SANSOL | Segundo día de Pentecostés
+SANSOMAIN | Lunes siguiente al primer domingo de mayo
+SANTACARA | 16 de septiembre
+SARAGÜETA (Arce) | 30 de agosto
+SARASA | 11 de noviembre
+SARASATE | 28 de diciembre
+SARASIBAR (Esteríbar) | 24 de diciembre
+SARRIÉS | 8 de septiembre
+SARRIGUREN | 11 de junio
+SARTAGUDA | 9 de agosto
+SATRUSTEGI | 18 de septiembre
+SENGÁRIZ (Ibargoiti) | 4 de octubre
+SENOSIÁIN (Ollo) | 22 de septiembre
+SESMA | 24 de agosto
+SETOAIN | 21 de junio
+SOLCHAGA (Olóriz) | 30 de agosto
+SORAUREN | 30 de noviembre
+SORLADA | 24 de noviembre
+SUARBE (Ultzama) | 13 de octubre
+SUBIZA | 25 de junio
+SUNBILLA | 30 de enero
+TABAR (Urraúl Alto) | 1 de septiembre
+TAFALLA | 20 de enero
+TAJONAR | 25 de junio
+TIEBAS | 16 de septiembre
+TIRAPU | 8 de septiembre
+TORRALBA DEL RÍO | 29 de diciembre
+TORRES DE ELORZ | 29 de junio
+TORRES DEL RÍO | 14 de septiembre
+TRAIBUENAS | 30 de agosto
+TUDELA | 26 de julio
+TULEBRAS | 20 de agosto
+TURRILLAS | 15 de mayo
+UBAGO (Mendaza) | Primer sábado de octubre
+UBANI (Zabalza) | 15 de noviembre
+ÚCAR | 29 de septiembre
+UDABE (Basaburua) | 7 de octubre
+ÚGAR | 15 de noviembre
+UHARTE ARAKIL | 24 de junio
+UITZI | 29 de septiembre
+UJUÉ | 8 de septiembre
+ULI BAJO (Lónguida) | 13 de diciembre
+ULIBARRI (Lana) | 8 de septiembre
+ULZURRUN (Ollo) | 1 de septiembre
+UNANU (Ergoiena) | 29 de junio
+UNCITI | 19 de abril
+UNDIANO | 11 de noviembre
+UNZU (Juslapeña) | 15 de mayo
+UNZUÉ | 12 de noviembre
+URBICÁIN | 15 de mayo
+URBIOLA | 4 de octubre
+URDAITZ/URDÁNIZ | 4 de octubre
+URDÁNOZ | 15 de mayo
+URDAZUBI/URDAX | Lunes de Pentecostés
+URDIAIN | 7 de julio
+URDIROZ (Arce) | 1 de diciembre
+URIZ (Arce) | 1 de diciembre
+UROZ (Lizoain) | 15 de mayo
+URRA | 18 de agosto
+URRICELQUI | 15 de mayo
+URRITZA | 24 de junio
+URRITZOLA (Arakil) | 5 de julio
+URRITZOLAGALAIN (Ultzama) | 16 de agosto
+URROTZ | 29 de septiembre
+URROZVILLA | 6 de agosto
+URTASUN | 10 de septiembre
+URZAINQUI | 11 de noviembre
+USCARRÉS (Gallués) | 22 de enero
+USETXI | 9 de agosto
+USI (Juslapeña) | 27 de septiembre
+USOZ | 1 de diciembre
+USTÁRROZ | 25 de agosto
+USTÉS | 1 de diciembre
+USUN (Romanzado) | 15 de mayo
+UTERGA | 15 de mayo
+UZQUITA | Lunes siguiente al primer domingo de mayo
+UZTARROZ | 16 de abril
+UZTEGI | 16 de agosto
+VALTIERRA | 18 de diciembre
+VIANA | 22 de julio
+VIDANGOZ | 29 de junio
+VIDAURRE (Guesálaz) | 28 de julio
+VIGURIA | 13 de diciembre
+VILLAFRANCA | 16 de septiembre
+VILLAMAYOR DE MONJARDÍN | 20 de septiembre
+VILLANUEVA (Yerri) | 15 de mayo
+VILLANUEVA DE ARCE | 7 de diciembre
+VILLATUERTA | 8 de marzo
+VILLAVA | 30 de noviembre
+VILLAVETA (Lónguida) | 13 de diciembre
+VILORIA | 30 de noviembre
+YÁRNOZ | 8 de septiembre
+YELZ | 15 de mayo
+YESA | 27 de diciembre
+ZABAL | 24 de noviembre
+ZABALCETA | 19 de agosto
+ZABALDIKA | 27 de diciembre
+ZABALEGUI | 7 de octubre
+ZABALZA (Urraul Alto) | 5 de julio
+ZABALZA | 19 de agosto
+ZALBA | 15 de mayo
+ZANDIO | 29 de septiembre
+ZARIQUIEGUI | 30 de noviembre
+ZARRANTZ | 29 de septiembre
+ZENOTZ (Ultzama) | 26 de julio
+ZIA | 30 de septiembre
+ZILBETI | 15 de mayo
+ZILDOTZ-CILDOZ | 27 de diciembre
+ZIORDIA | 8 de septiembre
+ZIZUR MAYOR | 30 de noviembre
+ZOLINA | 25 de junio
+ZOROQUIÁIN | 2 de diciembre
+ZUASTI | 30 de septiembre
+ZUAZU (Izagaondoa) | 15 de mayo
+ZUBIELQUI (Allín) | 18 de agosto
+ZUBIETA | 18 de enero
+ZUBIRI | 27 de diciembre
+ZUDAIRE | 30 de noviembre
+ZUFIA | 4 de octubre
+ZUGARRAMURDI | 30 de agosto
+ZUHATZU | 27 de septiembre
+ZULUETA | 31 de agosto
+ZÚÑIGA | 3 de julio
+ZUNZARREN | 15 de mayo
+ZURIAIN | 15 de noviembre
+ZURUCUÁIN | 4 de febrero

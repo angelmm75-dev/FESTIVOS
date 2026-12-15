@@ -11,6 +11,9 @@ Hay dos formas de lista:
                  ZAMORA 17 de mayo La Hiniesta
                  29 de junio San Pedro             (segunda fecha, en la línea siguiente)
                  - SANTA ANA 27 y 28 de julio      (pedanía)
+  «tabla»        Alarcón 20/01/2027 14/09/2027
+                 Cuenca                            (municipio con pedanías en las líneas siguientes)
+                 Nohales 17/04/2027 14/09/2027
 """
 import io
 import os
@@ -140,8 +143,50 @@ def _por_columnas(lineas, exacto, casar):
     return [tuple(x) for x in entradas]
 
 
-def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None, hasta=None):
+_FILA = re.compile(r"^(.+?)\s+(\d\d/\d\d/\d{4})(?:\s+(\d\d/\d\d/\d{4}))?$")
+
+
+def _de_tabla(lineas, exacto, anio):
+    """Devuelve ({municipio: [(fecha, nombre)]}, [filas que no son municipios o traen otro año])."""
+    salida, otras, cabecera, pedanias = {}, [], None, []
+
+    def cerrar():
+        # Municipio sin fila propia: solo vale si todas sus pedanías celebran los mismos días
+        if cabecera and cabecera not in salida and pedanias and all(x == pedanias[0] for x in pedanias):
+            salida[cabecera] = pedanias[0]
+
+    for linea in lineas:
+        m = _FILA.match(linea)
+        app = exacto(m.group(1) if m else linea)
+        if not m:
+            cerrar()
+            cabecera, pedanias = app, []
+            if not app:
+                otras.append(linea)
+            continue
+        fechas = []
+        for f in m.groups()[1:]:
+            if f:
+                d, mes, a = f.split("/")
+                fechas.append((f"{a}-{mes}-{d}", "Fiesta local"))
+        if any(not f.startswith(str(anio)) for f, _ in fechas):
+            otras.append(linea)  # errata del boletín (otro año): mejor no poner nada
+        elif app:
+            if app != cabecera:
+                cerrar()
+                cabecera, pedanias = None, []
+            salida[app] = sorted(fechas)
+        else:
+            pedanias.append(sorted(fechas))
+            otras.append(linea)
+    cerrar()
+    return salida, otras
+
+
+def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None, hasta=None,
+                         solo_mayusculas=False):
     """idx: {nombre_normalizado: nombre_app} de la provincia.
+    solo_mayusculas: los municipios van en mayúsculas y las pedanías no (Toledo).
     Devuelve ({nombre_app: [(fecha, nombre)]}, [nombres no reconocidos], [nombres aproximados])."""
     if desde:  # todo lo que va antes de esta frase son los considerandos de la resolución
         trozos = re.split(desde, texto, maxsplit=1)
@@ -150,6 +195,7 @@ def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None
         texto = trozos[1]
     if hasta:
         texto = re.split(hasta, texto, maxsplit=1)[0]
+    texto = re.sub(r"\b1 1 (de\s+" + _MES + ")", r"11 \1", texto)  # «1 1 de junio», mal separado en el PDF
     texto = re.sub(r"([A-ZÁÉÍÓÚÑa-záéíóúñ])(\d{1,2}\s+(?:y|de)\s)", r"\1 \2", texto)  # «GUAREÑA24 de junio»
     lineas = [" ".join(x.split()) for x in texto.replace("\xa0", " ").splitlines()]
     lineas = [x for x in lineas if x and not _PIE.search(x)]
@@ -167,6 +213,11 @@ def municipios_del_texto(texto, idx, formato, anio, con_nombres=True, desde=None
                 aproximados.append(f"{nombre} -> {app}")
         return app
 
+    if formato == "tabla":
+        salida, otras = _de_tabla(lineas, exacto, anio)
+        return salida, otras, aproximados
+    if solo_mayusculas:
+        lineas = [x if not FECHA.search(x) or x[:FECHA.search(x).start()].isupper() else "- " + x for x in lineas]
     entradas = _por_dos_puntos(lineas, casar) if formato == "dos_puntos" else _por_columnas(lineas, exacto, casar)
     salida, sin = {}, []
     for nombre, app, t in entradas:
@@ -191,11 +242,12 @@ def filas_de_provincias(codigo, por_provincia, anio):
             clave = f"{provincia}: {f['fuente'].rsplit('/', 1)[-1]}"
             try:
                 nuevos, sin, aprox = municipios_del_texto(
-                    texto_de(f["fuente"]), idx, f["formato"], anio, f.get("nombres", False), f.get("desde"), f.get("hasta"))
+                    texto_de(f["fuente"]), idx, f["formato"], anio, f.get("nombres", False), f.get("desde"), f.get("hasta"),
+                    f.get("solo_mayusculas", False))
             except Exception as e:  # noqa: BLE001
                 diag[clave] = f"ERROR: {e}"
                 continue
-            diag[clave] = {"municipios": len(nuevos), "sin_casar": sin[:15], "aproximados": aprox[:15]}
+            diag[clave] = {"municipios": len(nuevos), "sin_casar": sin[:60], "aproximados": aprox[:15]}
             for muni, fechas in nuevos.items():
                 antes = total.get(muni, [])
                 # Primero comunicó una sola fiesta y luego otra distinta: son las dos

@@ -1,7 +1,40 @@
 {
-  "_explicacion": "Fiestas locales de Castilla-La Mancha. No hay una sola resolución: la Delegación Provincial de Economía, Empresas y Empleo de cada provincia publica la suya en el Boletín Oficial de la Provincia (BOP), entre octubre y diciembre. Aquí va, por año y provincia, el enlace al PDF del BOP con la lista. Provincias: albacete, ciudad real, cuenca, guadalajara, toledo.",
+  "_explicacion": "Fiestas locales de Castilla-La Mancha. No hay una sola resolución: la Delegación Provincial de Economía, Empresas y Empleo de cada provincia publica la suya en el Boletín Oficial de la Provincia (BOP), entre octubre y diciembre. Aquí va, por año y provincia, el enlace al PDF del BOP con la lista. Provincias: albacete, ciudad real, cuenca, guadalajara, toledo. En «guardados», los boletines cuya web no admite robots: una persona descarga el PDF y se guarda en robot/boletines/.",
   "2027": {
-    "ciudad real": ["https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7828286"],
-    "guadalajara": ["https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf"]
+    "ciudad real": [
+      "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7828286"
+    ],
+    "guadalajara": [
+      "https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf"
+    ],
+    "guardados": {
+      "Albacete": [
+        {
+          "fuente": "clm_albacete_2027.pdf",
+          "formato": "columnas",
+          "desde": "Población Días festivos",
+          "hasta": "\\nEn\\s+Albacete\\s+a"
+        }
+      ],
+      "Cuenca": [
+        {
+          "fuente": "clm_cuenca_2027.txt",
+          "formato": "tabla",
+          "alias": {
+            "huerguina la": "Huérguina",
+            "paracuellos de la vega": "Paracuellos"
+          }
+        }
+      ],
+      "Toledo": [
+        {
+          "fuente": "clm_toledo_2027.pdf",
+          "formato": "columnas",
+          "desde": "FIESTAS LOCALES 2027",
+          "hasta": "\\nToledo, \\d",
+          "solo_mayusculas": true
+        }
+      ]
+    }
   }
 }
