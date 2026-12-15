@@ -93,6 +93,13 @@
         "formato": "columnas",
         "desde": "1ª Fiesta 2ª Fiesta"
       }
+    ],
+    "Burgos": [
+      {
+        "fuente": "cyl_burgos_2027.txt",
+        "formato": "tabla_nombres",
+        "nombres": true
+      }
     ]
   }
 }
