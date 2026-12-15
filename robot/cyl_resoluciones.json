@@ -66,17 +66,28 @@
         "fuente": "cyl_salamanca_2027.pdf",
         "formato": "columnas",
         "desde": "ENTIDAD LOCAL FECHA"
+      },
+      {
+        "fuente": "cyl_salamanca_2027_complemento.txt",
+        "formato": "columnas"
       }
     ],
     "Segovia": [
       {
         "fuente": "cyl_segovia_2027.pdf",
-        "alias": {"honrrubia de la cuesta": "Honrubia de la Cuesta"},
+        "alias": {
+          "honrrubia de la cuesta": "Honrubia de la Cuesta"
+        },
         "formato": "tabla_nombres",
         "desde": "LOCALIDAD FECHA FESTIVIDAD"
       }
     ],
     "Valladolid": [
+      {
+        "fuente": "cyl_valladolid_2027.pdf",
+        "formato": "columnas",
+        "desde": "1ª Fiesta 2ª Fiesta"
+      },
       {
         "fuente": "cyl_valladolid_2027_complemento.pdf",
         "formato": "columnas",
