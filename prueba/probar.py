@@ -3,13 +3,23 @@ import io, json, os, time, urllib.error, urllib.parse, urllib.request
 from protego import Protego
 from pypdf import PdfReader
 UA = "robot-festivos (github.com/angelmm75-dev/FESTIVOS)"
-def get(u):
+def get(u, n=3):
+    for i in range(n):
+        try:
+            return get1(u)
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if i == n - 1: raise
+            time.sleep(15)
+def get1(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=90) as r:
         return r.read()
 reglas = {}
 os.makedirs("prueba/salida", exist_ok=True)
 res = {}
-for k, u in json.load(open("prueba/urls.json")).items():
+cola = list(json.load(open("prueba/urls.json")).items())
+for k, u in cola:
     p = urllib.parse.urlsplit(u); base = f"{p.scheme}://{p.netloc}"
     if base not in reglas:
         try:
@@ -31,6 +41,10 @@ for k, u in json.load(open("prueba/urls.json")).items():
             t = "\n".join(f"=== {i+1}\n" + (x.extract_text() or "") for i, x in enumerate(PdfReader(io.BytesIO(c)).pages)); ext = "pdf"
         else:
             t = ""; ext = "html"
+            if k == "leonpag":
+                import re
+                v = set(re.findall(r'href="([^"]*\.pdf)"', c.decode("utf-8", "replace")))
+                cola += [(f"leon_{i}", urllib.parse.urljoin(u, x)) for i, x in enumerate(sorted(v)) if "30_10_2026" in x or len(v) < 4]
         open(f"prueba/salida/{k}.{ext}", "wb").write(c)
         if t: open(f"prueba/salida/{k}.txt", "w").write(t)
         res[k] = f"OK {ext} {len(c)}B texto {len(t)} ({info})"
