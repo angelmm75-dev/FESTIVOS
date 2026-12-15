@@ -33,7 +33,7 @@ _RX_RUIDO = re.compile(r"bolet[ií]n oficial de arag[oó]n|n[uú]mero \d+\s*$|^\
 
 
 # Nombres que el BOA escribe de forma distinta a la app
-ALIAS = {"blecua torres": "Blecua y Torres"}
+ALIAS = {"blecua torres": "Blecua y Torres", "veracruz beranuy": "Beranuy"}
 
 
 def _parecidos(sin_casar, municipios, idx):
@@ -42,7 +42,7 @@ def _parecidos(sin_casar, municipios, idx):
     for prov, nombres in idx.items():
         con_fechas = {app for (p, app) in municipios if normalizar(p) == prov}
         for app in sorted(set(nombres.values()) - con_fechas):
-            palabras = {w for w in normalizar(app).split() if len(w) > 4}
+            palabras = {w for w in normalizar(app).split() if len(w) > 4 and w != prov}
             for x in sin_casar:
                 if f"({prov})" in normalizar(x).replace(prov, f"({prov})") and palabras & set(normalizar(x).split()):
                     salida.append(f"{app} ~ {x}")
