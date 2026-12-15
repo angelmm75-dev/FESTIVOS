@@ -4,6 +4,7 @@ Cada Delegación Provincial publica en su BOP la lista de su provincia, una lín
     Abánades                 15 mayo y 24 septiembre
     Albares                  14 y 18 junio
     Zarzuela de Galve        15 agosto
+    ABENOJAR 15/may 24/jun                  (Ciudad Real)
 Los enlaces de cada año y provincia están en robot/clm_resoluciones.json.
 """
 import json
@@ -22,12 +23,15 @@ _MES = "(?:" + "|".join(MESES) + ")"
 # «15 mayo y 24 septiembre», «14 y 18 junio», «15 de agosto»
 _GRUPO = re.compile(r"(\d{1,2})\s*(?:y\s*(\d{1,2})\s*)?(?:de\s+)?(" + _MES + r")\b", re.I)
 _LINEA = re.compile(r"^\s*([A-ZÁÉÍÓÚÑÜa-záéíóúñü][^\d|]{1,70}?)\s*[|:·]?\s+(\d{1,2}\s*(?:y\s*\d{1,2}\s*)?(?:de\s+)?" + _MES + r"\b.*)$", re.I)
+_CORTA = re.compile(r"\b(\d{1,2})/(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b", re.I)
+_LARGO = {m[:3]: m for m in MESES if m != "setiembre"}
 _NO_ES_PUEBLO = re.compile(r"(?i)^(b\.?o\.?p|bolet|en .+ a$|anuncio|relaci|municipio|sede|cod|fecha|p[aá]g)")
 
 
 def filas_del_texto(texto, provincia, anio):
     filas = []
     for linea in texto.splitlines():
+        linea = _CORTA.sub(lambda x: f"{x.group(1)} de {_LARGO[x.group(2).lower()]}", linea)
         m = _LINEA.match(linea)
         if not m or _NO_ES_PUEBLO.match(m.group(1).strip()):
             continue
