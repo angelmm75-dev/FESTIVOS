@@ -1,2 +1,3 @@
-# Ayuntamiento de Valderrey: BOP de León nº 202, de 23/10/2026 (CVE BOP-LE-2026-202008). San Isidro se traslada al lunes 17 de mayo.
-VALDERREY: 17 de mayo, San Isidro y 22 de julio, Santa Magdalena
+# Cambio en la lista principal de León, según la resolución complementaria (BOP de León nº 207, de 30/10/2026, CVE BOP-LE-2026-207028):
+# en Brazuelo, donde decía 17 de agosto debe decir 23 de agosto. Los municipios nuevos se leen directamente de ese boletín.
+BRAZUELO: 23 de julio, Santiago Apóstol y 23 de agosto

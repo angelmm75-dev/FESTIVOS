@@ -33,7 +33,8 @@ _RX_RUIDO = re.compile(r"bolet[ií]n oficial de arag[oó]n|n[uú]mero \d+\s*$|^\
 
 
 # Nombres que el BOA escribe de forma distinta a la app
-ALIAS = {"blecua torres": "Blecua y Torres", "veracruz beranuy": "Beranuy"}
+ALIAS = {"blecua torres": "Blecua y Torres", "veracruz beranuy": "Beranuy",
+         "villanueva de sijena": "Villanueva de Sigena"}
 
 
 def _parecidos(sin_casar, municipios, idx):
@@ -113,6 +114,9 @@ def _nombres(frase, cuantas):
 def lista_municipios(texto, anio):
     """Devuelve {(provincia, municipio_app): [(fecha, nombre), ...]} y la lista de los no casados."""
     idx = indice_por_provincia("arg")
+    # Erratas del BOA: falta el punto al final de una entrada o el espacio tras el nombre
+    texto = re.sub(r"([^.\s])[ \t]*\n(\s*[-–•] )", r"\1.\n\2", texto)
+    texto = re.sub(r"(?<=[a-záéíóúñ)])\.(?=\d{1,2}\s)", ". ", texto)
     texto = _limpiar(texto)
     # Trozos por provincia
     marcas = list(_RX_PROV.finditer(texto))

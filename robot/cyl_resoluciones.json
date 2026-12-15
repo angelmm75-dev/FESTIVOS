@@ -24,6 +24,13 @@
         "fuente": "cyl_leon_2027_complemento.txt",
         "formato": "dos_puntos",
         "nombres": true
+      },
+      {
+        "fuente": "https://bop.dipuleon.es/export/sites/bop/.galleries/Documentos-BOPs-en-PDF/bop-30_10_2026-4632db0a-d39d-11f1-affd-dd38f9a6a5be-1793339192595.pdf",
+        "formato": "dos_puntos",
+        "nombres": true,
+        "desde": "A N E X O\\s+COMPLEMENTARIO",
+        "hasta": "COMUNIDAD DE REGANTES"
       }
     ],
     "Soria": [
