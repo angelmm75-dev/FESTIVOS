@@ -1,0 +1,7 @@
+User-Agent: *
+Disallow: /bop*
+Disallow: /documents/39512/*
+Disallow: documents/1179705/*
+Disallow: /group/*
+Disallow: /*doAsUserId=
+Sitemap: https://www.dipsegovia.es:443/sitemap.xml
