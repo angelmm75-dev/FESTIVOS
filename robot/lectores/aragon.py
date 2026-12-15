@@ -32,6 +32,23 @@ _RX_PROV = re.compile(r"(?:Relaci[oó]n de d[ií]as festivos[^.]{0,120}?)?provin
 _RX_RUIDO = re.compile(r"bolet[ií]n oficial de arag[oó]n|n[uú]mero \d+\s*$|^\s*n[uú]m\.\s*\d|^csv|^\d{1,2}/\d{1,2}/\d{4}|^\d{3,6}$", re.I)
 
 
+# Nombres que el BOA escribe de forma distinta a la app
+ALIAS = {"blecua torres": "Blecua y Torres"}
+
+
+def _parecidos(sin_casar, municipios, idx):
+    """Municipios de la app sin fechas que quizá estén en el PDF con otro nombre (para revisarlos a mano)."""
+    salida = []
+    for prov, nombres in idx.items():
+        con_fechas = {app for (p, app) in municipios if normalizar(p) == prov}
+        for app in sorted(set(nombres.values()) - con_fechas):
+            palabras = {w for w in normalizar(app).split() if len(w) > 4}
+            for x in sin_casar:
+                if f"({prov})" in normalizar(x).replace(prov, f"({prov})") and palabras & set(normalizar(x).split()):
+                    salida.append(f"{app} ~ {x}")
+    return salida
+
+
 def _descubrir(anio):
     """Busca en aragon.es los enlaces del BOA de las fiestas locales de ese año."""
     try:
@@ -119,7 +136,7 @@ def lista_municipios(texto, anio):
             # «Almunia de Doña Godina (La)» o «Almunia de Doña Godina, La» -> «La Almunia de Doña Godina»
             nombre = re.sub(r"^(.*?)\s*(?:\((La|El|Los|Las)\)|,\s*(La|El|Los|Las))$",
                             lambda m: f"{m.group(2) or m.group(3)} {m.group(1)}", nombre)
-            app = buscar(pidx, nombre)
+            app = ALIAS.get(normalizar(nombre)) or buscar(pidx, nombre)
             if not app:
                 sin_casar.append(f"{nombre} ({prov})")
                 continue
@@ -159,6 +176,7 @@ def leer(anio, datos_actuales=None):
     diag.update({
         "resoluciones": por_doc,
         "municipios_leidos": len(municipios),
+        "quiza_con_otro_nombre": _parecidos(sin_casar, municipios, indice_por_provincia("arg")),
         "no_reconocidos_en_el_pdf": sin_casar[:30],
         "ejemplo": {k: locales.get(f"arg|{k}") for k in ("Zaragoza", "Huesca", "Teruel", "Calatayud")},
     })
