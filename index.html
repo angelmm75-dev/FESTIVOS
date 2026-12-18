@@ -497,16 +497,9 @@ const validLoc=(c,p,m)=>!!(c&&PV[c]&&PV[c][p]&&PV[c][p].includes(m));
 let PEOPLE=(Array.isArray(_pp)?_pp:[]).filter(p=>p&&Array.isArray(p.w)).slice(0,5).map(p=>{const own=validLoc(p.c,p.p,p.m);return {n:String(p.n||"").slice(0,24),w:p.w.filter(n=>Number.isInteger(n)&&n>=0&&n<=6),k:Math.min(30,Math.max(1,+p.k||4)),c:own?p.c:null,p:own?p.p:null,m:own?p.m:null}});
 const savePeople=()=>sv("fpeople",PEOPLE);
 /* ===== CONTADOR DE VACACIONES ===== */
-// VT: días de vacaciones de cada año {"2027":22}; VD: días que ya te has cogido (solo cuentan los que trabajas)
-let VT=ld("fvtot",{});if(!VT||typeof VT!=="object"||Array.isArray(VT))VT={};
-let VD=new Set((Array.isArray(ld("fvdays",[]))?ld("fvdays",[]):[]).filter(x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)));
-let VMSG="",VOPEN=false,VSHOW=false,BSHOW=false;
-const vDoneT=n=>n===1?tx("vDone1"):tx("vDone",n);
-const saveVac=()=>{sv("fvtot",VT);sv("fvdays",[...VD].sort())};
-const vTot=y=>{const v=+VT[y];return Number.isInteger(v)&&v>=0&&v<=60?v:22};
-const vUsed=y=>{let n=0;VD.forEach(x=>{if(x.startsWith(y))n++});return n};
-const vLeft=y=>vTot(y)-vUsed(y);
-const vYears=()=>{const a=[];for(let y=Math.max(2026,today.getFullYear());y<=lastY();y++)a.push(String(y));return a};
+// el contador de vacaciones se quitó: se borran sus datos guardados
+try{localStorage.removeItem("fvtot");localStorage.removeItem("fvdays")}catch(e){}
+let BSHOW=false;
 // «Mis puentes» enseña solo lo tuyo; «Añade a los tuyos» os junta a todos
 let PMODE="yo";const ACT=()=>PMODE==="todos"?PEOPLE:[];
 function dstr0(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -536,7 +529,7 @@ function calcBridges(){
   for(const p of PP){
     const key=p.c+"|"+p.m;
     if(!cache[key]){const hn={};for(const h of allFor(p.c,p.m)){(hn[h.d]=hn[h.d]||[]).push(h.n)}cache[key]=hn}
-    p.hn=cache[key];p.hol=iso.map(s=>!!p.hn[s]);p.off=iso.map((s,i)=>p.hol[i]||(!!p.me&&VD.has(s)));
+    p.hn=cache[key];p.hol=iso.map(s=>!!p.hn[s]);p.off=p.hol;
   }
   // día libre para todos: para cada persona, o no trabaja ese día o es festivo en SU municipio
   const fr=days.map((d,i)=>PP.every(p=>!p.w.has(d.getDay())||p.off[i]));
@@ -544,8 +537,6 @@ function calcBridges(){
   const ef=days.map((d,i)=>PP.some(p=>p.hol[i]&&p.w.has(d.getDay())));
   // acumulados por persona de días que trabaja y no son festivo para ella (lo que tendría que pedir)
   const cum=PP.map(p=>{const a=[0];days.forEach((d,i)=>a.push(a[i]+(p.w.has(d.getDay())&&!p.off[i]?1:0)));return a});
-  // lo que te cuesta a ti cada puente, separado por años, para no pasarte de lo que te queda en cada uno
-  const VY=vYears(),cumY={};VY.forEach(y=>{const a=[0];days.forEach((d,i)=>a.push(a[i]+(iso[i].startsWith(y)&&PP[0].w.has(d.getDay())&&!PP[0].off[i]?1:0)));cumY[y]=a});
   const ti=Math.max(0,days.findIndex(d=>d>=today));
   const fromD=new Date(Math.max(today,P(BF))),toD=P(BT);
   const runs=[];
@@ -561,9 +552,9 @@ function calcBridges(){
     for(let j=i+1;j<runs.length;j++){
       const g0=runs[i].b+1,g1=runs[j].a-1;
       const costs=cum.map(a=>a[g1+1]-a[g0]);
-      if(costs.some((x,pi)=>x>PP[pi].k))break;   // alguien se pasa de sus días de vacaciones
-      if(VY.some(y=>cumY[y][g1+1]-cumY[y][g0]>Math.max(0,vLeft(y))))break;   // te pasarías de los días que te quedan
+      if(costs.some((x,pi)=>x>PP[pi].k))break;   // alguien se pasa de sus días de vacaciones (tú, de los que pides)
       eff=eff||runs[j].e;
+      if(costs[0]<PP[0].k)continue;   // tú gastas justo los días que pides: ni uno menos
       if(!eff||g0<ti||days[g0]<fromD||days[g1]>toD)continue;
       const s=Math.max(runs[i].a,ti),e=runs[j].b;
       c.push({s,e,len:e-s+1,cost:Math.max(...costs),costs});
@@ -572,8 +563,8 @@ function calcBridges(){
   c.sort(BS==="long"
     ?(a,b)=>b.len-a.len||a.cost-b.cost||a.s-b.s
     :BS==="soon"
-    ?(a,b)=>a.s-b.s||b.len/b.cost-a.len/a.cost||b.len-a.len
-    :(a,b)=>b.len/b.cost-a.len/a.cost||b.len-a.len||a.s-b.s);
+    ?(a,b)=>a.s-b.s||b.len-a.len
+    :(a,b)=>b.len-a.len||a.s-b.s);   // de más a menos días libres seguidos
   const out=[];
   for(const w of c){
     if(out.every(o=>w.e<o.s||w.s>o.e))out.push(w);
@@ -665,9 +656,7 @@ function resHtml(){
       who=`<div class="bm">${w.cost===1?tx("bAsk1"):tx("bAskN",w.cost)}</div><div class="bx"><b>${tx("bTake")}</b> ${w.take.map(fdt).join(", ")}</div>`;
       hols=`<div class="bx"><b>${tx("bHolL")}</b> ${w.names.map(n=>esc(fh(n))).join("; ")}</div>`;
     }
-    return `<div class="br br2"><div class="bh"><b>${w.len}</b><span>${tx("bFree")}</span></div><div class="bi"><div class="bd">${range}</div>${who}${hols}${(()=>{const v=bEv(w);const ys=[...new Set(w.take.map(d=>String(d.getFullYear())))];
-      const q=ys.map(y=>{const n=vLeft(y)-w.take.filter(d=>String(d.getFullYear())===y).length;return `<div class="vq ${n<=2?"low":""}">${n<=0?tx("vQ0",n,y):n===1?tx("vQ1",n,y):tx("vQ",n,y)}</div>`}).join("");
-      return `${q}<div class="bact">${w.take.length?`<button class="btn s vme" data-vtake="${wi}">🏖 ${tx("vMe")}</button>`:""}<button class="btn s" data-bcal="${wi}">📅 ${tx("bCal")}</button><button class="btn s wa" data-wa="${wi}">💬 ${tx("waB")}</button></div>`})()}</div></div>`;
+    return `<div class="br br2"><div class="bh"><b>${w.len}</b><span>${tx("bFree")}</span></div><div class="bi"><div class="bd">${range}</div>${who}${hols}<div class="bact"><button class="btn s" data-bcal="${wi}">📅 ${tx("bCal")}</button><button class="btn s wa" data-wa="${wi}">💬 ${tx("waB")}</button></div></div></div>`;
   }).join(""):`<div class="empty">${tx("bEmpty")}</div>`;
   return cards+`<p class="note">${tx("bNote")}${multi?" "+tx("bSame"):""}</p>`;
 }
@@ -676,38 +665,6 @@ const localBlock=(p,i)=>{
   const L=LOC[p.c+"|"+p.m]||DEF[p.c+"|"+p.m]||[];
   return `<div class="lf"><div class="lt">${tx("locT",esc(p.m))}</div>${L.map((x,j)=>`<div class="li"><span>${P(x.d).toLocaleDateString(loc_())} · ${esc(fh(x.n))}</span><button class="lnk" data-ldel="${i}:${j}">${tx("rm")}</button></div>`).join("")}${L.length<2?`<div class="row"><input type="date" id="pld${i}" min="2026-12-01" max="2027-12-31" aria-label="${tx("bFecha")}"><input id="pln${i}" placeholder="${tx("fname")}" maxlength="40"><button class="btn s" data-la="${i}">${tx("add")}</button></div>`:""}</div>`;
 };
-// tus días cogidos agrupados en tramos (se juntan si entre medias solo hay fines de semana o festivos)
-function vRanges(){
-  const ds=[...VD].sort(),hs=new Set(allFor(st.c,st.m).map(h=>h.d)),out=[];
-  for(const x of ds){
-    const last=out[out.length-1];
-    if(last){let d=P(last.b),ok=true;d.setDate(d.getDate()+1);
-      for(;dstr(d)<x;d.setDate(d.getDate()+1))if(BW.has(d.getDay())&&!hs.has(dstr(d))&&!VD.has(dstr(d))){ok=false;break}
-      if(ok){last.b=x;last.n++;continue}}
-    out.push({a:x,b:x,n:1});
-  }
-  return out;
-}
-function vacHtml(){
-  const tot=Array.from({length:31},(_,i)=>i);
-  const rows=vYears().map(y=>{const t=vTot(y),u=vUsed(y),l=t-u,low=l<=2,pc=t?Math.max(0,Math.min(100,l/t*100)):0;
-    return `<div class="vy"><div class="vr"><b class="vn ${low?"low":""}">${l<0?0:l}</b><span>${l<0?tx("vOver",y):l===1?tx("vLeft1",y):tx("vLeft",y)}</span></div>
-      <div class="vbar"><i class="${low?"low":""}" style="width:${pc}%"></i></div><div class="vs vsr">${tx("vHave")} <select data-vt="${y}" aria-label="${tx("vTot")} ${y}">${tot.map(n=>`<option ${n===t?"selected":""}>${n}</option>`).join("")}</select> ${tx("vTot")} · ${u===1?tx("vUsed1"):tx("vUsed",u)}</div></div>`}).join("");
-  const R=vRanges(),f=d=>fdt(P(d));
-  const list=R.length?R.map((r,i)=>`<div class="li"><span>${r.a===r.b?f(r.a):f(r.a)+" – "+f(r.b)} ${P(r.b).getFullYear()} · <b>${r.n}</b></span><button class="lnk" data-vdel="${i}">${tx("rm")}</button></div>`).join(""):`<p class="vs">${tx("vNone")}</p>`;
-  const btn=`<button type="button" id="vbtn" class="vbtn ${VSHOW?"on":""}" aria-expanded="${VSHOW}">${tx("vBtn")}</button>`;
-  if(!VSHOW)return btn;
-  return btn+`<div class="vac">${rows}${VMSG?`<div class="vmsg">✅ ${VMSG}</div>`:""}
-    <details id="vdet" ${VOPEN||!R.length?"open":""}><summary>${tx("vTaken",VD.size)}</summary>${list}
-      <p class="vs">${tx("vAddT")}</p><div class="row"><input type="date" id="vfrom" min="${BMIN}" max="${BMAX}" aria-label="${tx("vFrom")}"><input type="date" id="vto" min="${BMIN}" max="${BMAX}" aria-label="${tx("vTo")}"><button class="btn s" id="vadd">${tx("vAdd")}</button></div></details></div>`;
-}
-// apunta como vacaciones los días que trabajas (y no son festivo) entre dos fechas
-function vAddRange(a,b){
-  if(!a)return 0;if(!b||b<a)b=a;const hs=new Set(allFor(st.c,st.m).map(h=>h.d));let n=0;
-  for(let d=P(a);dstr(d)<=b;d.setDate(d.getDate()+1)){const s=dstr(d);if(BW.has(d.getDay())&&!hs.has(s)&&!VD.has(s)){VD.add(s);n++}}
-  return n;
-}
-document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="vdet")VOPEN=e.target.open},true);
 function renderBridges(){
   const el=$("bridges"),nx=$("next"),lst=$("list");
   lst.parentNode.insertBefore(nx,lst);   // la tarjeta del próximo festivo vuelve a su sitio antes de repintar
@@ -736,7 +693,6 @@ function renderBridges(){
       <div><label for="bfrom">${tx("bFrom")}</label><input type="date" id="bfrom" class="bdate" value="${BF}" min="${BMIN}" max="${BMAX}" required></div>
       <div><label for="bto">${tx("bTo")}</label><input type="date" id="bto" class="bdate" value="${BT}" min="${BMIN}" max="${BMAX}" required></div>
     </div>
-    ${vacHtml()}
     ${PMODE==="todos"?`<button class="btn s addp" id="addp" ${PEOPLE.length>=5?"disabled":""}>+ ${tx("bAddP")}</button>`:`<button type="button" id="fmb" class="fmb">${tx("famB")}</button>`}
     <button type="button" id="bpb" class="bpb ${BSHOW?"on":""}" aria-expanded="${BSHOW}">${tx("bBest")}</button>
     <div class="bgrid">
@@ -754,7 +710,6 @@ $("bridges").onchange=e=>{
   else if(d.pm!==undefined){PEOPLE[+d.pm].m=t.value;savePeople()}
   else if(d.pk!==undefined){PEOPLE[+d.pk].k=+t.value;savePeople()}
   else if(t.id==="bvac"){BK=+t.value;sv("fvac",BK)}
-  else if(d.vt!==undefined){VT[d.vt]=+t.value;VMSG="";saveVac()}
   else if(t.id==="bsort"){BS=t.value;sv("fbsort",BS)}
   else if(t.id==="bfrom"){if(!okD(t.value))return;BF=t.value;if(BF>BT)BT=BF;sv("fbfrom2",BF);sv("fbto2",BT)}
   else if(t.id==="bto"){if(!okD(t.value))return;BT=t.value;if(BF>BT)BF=BT;sv("fbfrom2",BF);sv("fbto2",BT)}
@@ -806,13 +761,9 @@ $("cc").onchange=e=>{const c=e.target.value,p=provNames(c)[0];st={c,p,m:defM(c,p
 $("pv").onchange=e=>{const p=e.target.value;st={c:st.c,p,m:defM(st.c,p)};sv("fesp",st);pick();render()};
 $("mun").onchange=e=>{st.m=e.target.value;sv("fesp",st);pick();render()};
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-y],[data-f],[data-d],[data-del],[data-wd],[data-bs],[data-pw],[data-prm],[data-ps],[data-la],[data-ldel],[data-bcal],[data-vtake],[data-vdel],[data-wa],#vadd,#vbtn,#bpb,#addp,#la");if(!t)return;
-  if(t.id==="vbtn"){VSHOW=!VSHOW;render();return}
+  const t=e.target.closest("[data-y],[data-f],[data-d],[data-del],[data-wd],[data-bs],[data-pw],[data-prm],[data-ps],[data-la],[data-ldel],[data-bcal],[data-wa],#bpb,#addp,#la");if(!t)return;
   if(t.dataset.wa!==undefined){waShare(+t.dataset.wa);return}
   if(t.id==="bpb"){BSHOW=!BSHOW;render();if(BSHOW){const r=$("bres");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}return}
-  if(t.dataset.vtake!==undefined){const w=LASTR[+t.dataset.vtake];if(!w)return;let n=0;w.take.forEach(d=>{const s=dstr(d);if(!VD.has(s)){VD.add(s);n++}});VMSG=vDoneT(n);VSHOW=true;saveVac();render();const v=document.querySelector(".vac");if(v)v.scrollIntoView({behavior:"smooth",block:"center"});return}
-  if(t.dataset.vdel!==undefined){const r=vRanges()[+t.dataset.vdel];if(r)[...VD].forEach(x=>{if(x>=r.a&&x<=r.b)VD.delete(x)});VMSG="";saveVac();render();return}
-  if(t.id==="vadd"){const n=vAddRange($("vfrom").value,$("vto").value);VMSG=n?vDoneT(n):"";saveVac();render();return}
   if(t.id==="la"){const d=$("ld").value,n=$("ln").value.trim();if(!d||!n)return;LOC[key()]=[...locs(),{d,n}];sv("floc",LOC);render();return}
   if(t.dataset.del!==undefined){const a=[...locs()];a.splice(+t.dataset.del,1);LOC[key()]=a;sv("floc",LOC);render();return}
   if(t.id==="addp"){if(PEOPLE.length<5){PEOPLE.push({n:"",w:[1,2,3,4,5],k:BK,c:null,p:null,m:null});savePeople();render()}return}
