@@ -1,0 +1,744 @@
+User-agent: *
+Disallow: /
+
+#ManifoldCF
+User-Agent: GencatCercador
+Disallow: /*?
+
+#Algolia-Crawler-Verif: 60F379B776DDE6C7
+User-agent: Algolia Crawler
+Disallow: /*?
+
+#Bot Bing
+User-agent: bingbot
+Disallow: /*?
+
+#Bot WayBackMachine
+User-Agent: ia_archiver
+Disallow:
+
+#Bot Twitter
+User-agent: Twitterbot
+Disallow:
+
+#Baiduspider
+User-agent: Baiduspider
+Disallow: /
+ 
+#Yandex
+User-agent: Yandex
+Disallow: /
+
+#SputnikBot
+User-agent: SputnikBot
+Disallow: /
+
+#Sputnik
+User-agent: Sputnik
+Disallow: /
+
+#SputnikBot/2.3
+User-agent: SputnikBot/2.3
+Disallow: /
+
+#Bot Bing, Google, Yahoo, Cercador Gencat, ManifoldCF
+User-agent: bingbot
+User-agent: Googlebot
+User-agent: Slurp
+User-agent: gsa-crawler
+User-agent: Mozilla/5.0 (ApacheManifoldCFWebCrawler; 2google2011@gencat.cat)
+Disallow: /*?
+
+
+Allow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=*&language=*
+Allow: /*/sumari-del-dogc/*?numDOGC=*
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=1&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=1
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=2&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=2
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=3&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=3
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=4&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=4
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=5&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=5
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=6&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=6
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=7&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=7
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=8&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=8
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=9&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=9
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=10&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=10
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=11&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=11
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=12&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=12
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=13&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=13
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=14&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=14
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=15&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=15
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=16&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=16
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=17&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=17
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=18&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=18
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=19&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=19
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=20&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=20
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=21&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=21
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=22&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=22
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=23&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=23
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=24&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=24
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=25&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=25
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=26&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=26
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=27&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=27
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=28&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=28
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=29&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=29
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=30&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=30
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=31&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=31
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=32&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=32
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=33&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=33
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=34&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=34
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=35&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=35
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=36&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=36
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=37&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=37
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=38&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=38
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=39&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=39
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=40&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=40
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=41&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=41
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=42&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=42
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=43&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=43
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=44&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=44
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=45&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=45
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=46&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=46
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=47&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=47
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=48&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=48
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=49&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=49
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=50&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=50
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=51&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=51
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=52&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=52
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=53&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=53
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=54&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=54
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=55&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=55
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=56&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=56
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=57&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=57
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=58&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=58
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=59&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=59
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=60&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=60
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=61&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=61
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=62&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=62
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=63&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=63
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=64&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=64
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=65&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=65
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=66&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=66
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=67&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=67
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=68&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=68
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=69&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=69
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=70&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=70
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=71&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=71
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=72&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=72
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=73&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=73
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=74&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=74
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=75&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=75
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=76&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=76
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=77&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=77
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=78&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=78
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=79&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=79
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=80&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=80
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=81&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=81
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=82&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=82
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=83&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=83
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=84&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=84
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=85&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=85
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=86&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=86
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=87&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=87
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=88&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=88
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=89&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=89
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=90&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=90
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=91&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=91
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=92&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=92
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=93&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=93
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=94&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=94
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=95&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=95
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=96&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=96
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=97&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=97
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=98&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=98
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=99&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=99
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=100&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=100
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=101&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=101
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=102&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=102
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=103&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=103
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=104&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=104
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=105&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=105
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=106&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=106
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=107&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=107
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=108&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=108
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=109&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=109
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=110&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=110
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=111&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=111
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=112&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=112
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=113&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=113
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=114&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=114
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=115&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=115
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=115A&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=115A
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=116&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=116
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=117&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=117
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=118&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=118
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=119&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=119
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=120&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=120
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=121&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=121
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=122&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=122
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=123&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=123
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=124&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=124
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=125&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=125
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=126&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=126
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=127&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=127
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=128&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=128
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=129&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=129
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=130&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=130
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=131&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=131
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=132A&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=132A
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=132&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=132
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=133&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=133
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=134&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=134
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=135&language=*
+Disallow: /*/sumari-del-dogc/*?numDOGC=135
+
+
+
+Disallow: /*/sumari-del-dogc/*?anexos=1&selectedYear=*&selectedMonth=*&numDOGC=136&language=*
+Disallow: /*/sumari-del-dogc
