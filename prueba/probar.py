@@ -41,6 +41,12 @@ for k, u in cola:
             t = "\n".join(f"=== {i+1}\n" + (x.extract_text() or "") for i, x in enumerate(PdfReader(io.BytesIO(c)).pages)); ext = "pdf"
         else:
             t = ""; ext = "html"
+            if k.startswith("dogc"):
+                import re
+                h = c.decode("utf-8", "replace")
+                v = sorted(set(re.findall(r'(?:href|src)="([^"]*(?:\.pdf|PDF|utilsEADOP)[^"]*)"', h, re.I)))
+                open("prueba/salida/enlaces_" + k + ".txt", "w").write("\n".join(v))
+                cola += [(f"{k}_{i}", urllib.parse.urljoin(u, x)) for i, x in enumerate(v) if x.lower().endswith(".pdf")][:4]
             if k == "leonpag":
                 import re
                 v = set(re.findall(r'href="([^"]*\.pdf)"', c.decode("utf-8", "replace")))
